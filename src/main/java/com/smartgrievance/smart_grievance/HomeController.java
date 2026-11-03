@@ -6,6 +6,19 @@ import com.smartgrievance.smart_grievance.ml.PriorityPredictor;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.UUID;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
+import org.springframework.http.HttpHeaders;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -74,7 +87,9 @@ public class HomeController {
             @RequestParam String grievance,
             @RequestParam String location,
             @RequestParam(defaultValue = "Medium") String priority,
-            @RequestParam Integer userId) {
+            @RequestParam Integer userId,
+            @RequestParam(value = "evidenceFile", required = false)
+            MultipartFile evidenceFile) {
 
         String category =
                 categoryService.predictCategory(grievance);
@@ -127,6 +142,19 @@ public class HomeController {
         g.setEscalationStatus("Not Escalated");
 
         g.setVerificationStatus("Pending");
+
+        // Citizen supporting evidence is optional.
+        try {
+            String savedEvidenceName = saveEvidenceFile(evidenceFile);
+            g.setEvidence(savedEvidenceName);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, e.getMessage());
+        } catch (IOException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Unable to save evidence file.", e);
+        }
 
         grievanceRepository.save(g);
         CommunityIssueService.CommunityIssueResult communityResult =
@@ -199,6 +227,49 @@ public class HomeController {
                 + "<br>Community Analysis: "
                 + communityResult.getMessage()
                 + duplicateMessage;
+    }
+
+    private String saveEvidenceFile(MultipartFile file) throws IOException {
+
+        // Evidence is optional. No file was selected.
+        if (file == null || file.isEmpty()) {
+            return null;
+        }
+
+        String originalName = file.getOriginalFilename();
+        if (originalName == null || !originalName.contains(".")) {
+            throw new IllegalArgumentException("Invalid evidence file name.");
+        }
+
+        String extension = originalName.substring(
+                originalName.lastIndexOf('.') + 1).toLowerCase();
+        long size = file.getSize();
+
+        if (extension.equals("jpg") || extension.equals("jpeg")
+                || extension.equals("png") || extension.equals("pdf")) {
+            if (size > 10L * 1024 * 1024) {
+                throw new IllegalArgumentException(
+                        "JPG, JPEG, PNG and PDF files must not exceed 10 MB.");
+            }
+        } else if (extension.equals("mp4")) {
+            if (size > 50L * 1024 * 1024) {
+                throw new IllegalArgumentException(
+                        "MP4 videos must not exceed 50 MB.");
+            }
+        } else {
+            throw new IllegalArgumentException(
+                    "Only JPG, JPEG, PNG, PDF and MP4 files are allowed.");
+        }
+
+        String generatedName = UUID.randomUUID() + "." + extension;
+        Path uploadDirectory = Paths.get("uploads", "evidence");
+        Files.createDirectories(uploadDirectory);
+
+        Path destination = uploadDirectory.resolve(generatedName);
+        Files.copy(file.getInputStream(), destination,
+                StandardCopyOption.REPLACE_EXISTING);
+
+        return generatedName;
     }
 
     private int getSlaHours(String priority) {
@@ -315,46 +386,99 @@ public class HomeController {
         return grievanceRepository.findByStatusIgnoreCase(status);
     }
 
-    @PutMapping("/grievances/{id}/status")
+    @PutMapping(value = "/grievances/{id}/status", consumes = {
+            MediaType.MULTIPART_FORM_DATA_VALUE,
+            MediaType.APPLICATION_FORM_URLENCODED_VALUE
+    })
     public String updateStatus(
             @PathVariable int id,
-            @RequestParam String status) {
+            @RequestParam String status,
+            @RequestParam(value = "resolutionEvidence", required = false)
+            MultipartFile resolutionEvidence) {
 
-        Optional<Grievance> optionalGrievance =
-                grievanceRepository.findById(id);
+        Grievance grievance = grievanceRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Grievance not found with ID: " + id));
 
-        if (optionalGrievance.isEmpty()) {
-
-            return "Grievance not found with ID: " + id;
+        // Resolution evidence is optional. Existing afterEvidence field stores
+        // the generated filename with a prefix, keeping the entity unchanged.
+        if (resolutionEvidence != null && !resolutionEvidence.isEmpty()) {
+            try {
+                String savedName = saveResolutionEvidenceFile(resolutionEvidence);
+                grievance.setAfterEvidence("FILE:" + savedName);
+            } catch (IllegalArgumentException ex) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
+            } catch (IOException ex) {
+                throw new ResponseStatusException(
+                        HttpStatus.INTERNAL_SERVER_ERROR,
+                        "Unable to save resolution evidence.", ex);
+            }
         }
 
-        Grievance grievance =
-                optionalGrievance.get();
-
-                if ("Resolved".equalsIgnoreCase(status)) {
-
-                    if (grievance.getAfterEvidence() == null ||
-                            grievance.getAfterEvidence().trim().isEmpty()) {
-                
-                        return "Cannot mark grievance as Resolved. "
-                                + "Resolution evidence is required.";
-                    }
-                
-                    grievance.setResolvedAt(
-                            LocalDateTime.now()
-                    );
-                }else {
-
+        if ("Resolved".equalsIgnoreCase(status)) {
+            grievance.setResolvedAt(LocalDateTime.now());
+        } else {
             grievance.setResolvedAt(null);
         }
 
         grievance.setStatus(status);
-
         grievanceRepository.save(grievance);
 
-        return "Grievance status updated successfully to: "
-                + status;
+        return "Grievance status updated successfully to: " + status;
     }
+
+    private String saveResolutionEvidenceFile(MultipartFile file) throws IOException {
+        String originalName = file.getOriginalFilename();
+        if (originalName == null || !originalName.contains(".")) {
+            throw new IllegalArgumentException("Invalid resolution evidence filename.");
+        }
+
+        String extension = originalName.substring(originalName.lastIndexOf('.') + 1)
+                .toLowerCase();
+        if (!List.of("jpg", "jpeg", "png", "pdf").contains(extension)) {
+            throw new IllegalArgumentException("Only JPG, JPEG, PNG and PDF files are allowed.");
+        }
+        if (file.getSize() > 10L * 1024 * 1024) {
+            throw new IllegalArgumentException("Resolution evidence must not exceed 10 MB.");
+        }
+
+        String generatedName = UUID.randomUUID() + "." + extension;
+        Path directory = Paths.get("uploads", "resolution-evidence");
+        Files.createDirectories(directory);
+        Files.copy(file.getInputStream(), directory.resolve(generatedName),
+                StandardCopyOption.REPLACE_EXISTING);
+        return generatedName;
+    }
+
+    @GetMapping("/evidence/{filename:.+}")
+    public ResponseEntity<byte[]> viewCitizenEvidence(@PathVariable String filename)
+            throws IOException {
+        return readUploadedEvidence("evidence", filename);
+    }
+
+    @GetMapping("/resolution-evidence/{filename:.+}")
+    public ResponseEntity<byte[]> viewResolutionEvidence(@PathVariable String filename)
+            throws IOException {
+        return readUploadedEvidence("resolution-evidence", filename);
+    }
+
+    private ResponseEntity<byte[]> readUploadedEvidence(String folder, String filename)
+            throws IOException {
+        Path base = Paths.get("uploads", folder).toAbsolutePath().normalize();
+        Path file = base.resolve(filename).normalize();
+
+        if (!file.startsWith(base) || !Files.exists(file) || !Files.isRegularFile(file)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Evidence file not found.");
+        }
+
+        String safeName = file.getFileName().toString().replace("\"", "");
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\"" + safeName + "\"")
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(Files.readAllBytes(file));
+    }
+
     @PutMapping("/grievances/{id}/resolution-evidence")
 public String addResolutionEvidence(
         @PathVariable int id,
@@ -456,9 +580,14 @@ public AIResolutionVerificationService.VerificationResult
     Grievance grievance =
             optionalGrievance.get();
 
+    String resolutionText = grievance.getAfterEvidence();
+    if (resolutionText != null && resolutionText.startsWith("FILE:")) {
+        resolutionText = null; // Uploaded file is stored separately from textual AI verification.
+    }
+
     return aiResolutionVerificationService.verifyResolution(
             grievance.getGrievance(),
-            grievance.getAfterEvidence()
+            resolutionText
     );
 }
 @GetMapping("/grievances/{id}/sla-risk")

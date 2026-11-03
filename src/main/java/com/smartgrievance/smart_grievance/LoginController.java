@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -80,4 +81,18 @@ public class LoginController {
 
         return response;
     }
+
+    @GetMapping("/session")
+public Map<String, Object> getSession(HttpSession session) {
+
+    Map<String, Object> response = new HashMap<>();
+
+    Object userId = session.getAttribute("loggedInUserId");
+    Object role = session.getAttribute("loggedInUserRole");
+
+    response.put("loggedIn", userId != null);
+    response.put("role", role != null ? role.toString() : "");
+
+    return response;
+}
 }

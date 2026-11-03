@@ -142,6 +142,10 @@
                 justify-content: center;
             }
         }
+        
+        [hidden] {
+            display: none !important;
+        }
     </style>
 
 </head>
@@ -208,10 +212,8 @@
                 </a>
 
 
-                <a href="admin.html">
-
+                <a href="admin.html" id="adminNavLink" hidden>
                     <span class="nav-icon">⚙</span> Admin
-
                 </a>
 
             </nav>
@@ -568,7 +570,8 @@
 
                 <!-- CARD 4 -->
 
-                <a href="admin.html" class="feature-card">
+
+                <a href="admin.html" class="feature-card" id="adminFeatureCard" hidden>
 
                     <div class="feature-icon olive-bg">
                         ♧
@@ -649,55 +652,72 @@
 
     </footer>
 
-    
-<!-- SmartGrievance Chatbot -->
-<button id="chatbot-toggle"
-        type="button"
-        aria-label="Open SmartGrievance chatbot"
-        aria-expanded="false">
+
+    <!-- SmartGrievance Chatbot -->
+    <button id="chatbot-toggle" type="button" aria-label="Open SmartGrievance chatbot" aria-expanded="false">
     💬
 </button>
 
-<section id="chatbot-window"
-         role="dialog"
-         aria-label="SmartGrievance chatbot"
-         aria-hidden="true">
+    <section id="chatbot-window" role="dialog" aria-label="SmartGrievance chatbot" aria-hidden="true">
 
-    <div class="chatbot-header">
-        <div>
-            <h3>SmartGrievance Assistant</h3>
-            <small>How can we help you?</small>
+        <div class="chatbot-header">
+            <div>
+                <h3>SmartGrievance Assistant</h3>
+                <small>How can we help you?</small>
+            </div>
+            <button id="chatbot-close" type="button" aria-label="Close chatbot">×</button>
         </div>
-        <button id="chatbot-close"
-                type="button"
-                aria-label="Close chatbot">×</button>
-    </div>
 
-    <div id="chatbot-messages"
-         role="log"
-         aria-live="polite">
-        <div class="chatbot-message bot">
-            Hello! Welcome to SmartGrievance.
-            Ask me about submitting grievances,
-            categories, or tracking complaints.
+        <div id="chatbot-messages" role="log" aria-live="polite">
+            <div class="chatbot-message bot">
+                Hello! Welcome to SmartGrievance. Ask me about submitting grievances, categories, or tracking complaints.
+            </div>
         </div>
-    </div>
 
-    <form id="chatbot-form">
-        <input id="chatbot-input"
-               type="text"
-               placeholder="Type your message..."
-               aria-label="Your message"
-               autocomplete="off"
-               required>
-        <button id="chatbot-send" type="submit">Send</button>
-    </form>
-</section>
+        <form id="chatbot-form">
+            <input id="chatbot-input" type="text" placeholder="Type your message..." aria-label="Your message" autocomplete="off" required>
+            <button id="chatbot-send" type="submit">Send</button>
+        </form>
+    </section>
 
 
     <!-- ================= LOCATION SEARCH JAVASCRIPT ================= -->
 
     <script>
+        function configureRoleNavigation() {
+            fetch("/session")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Unable to check session");
+                    }
+                    return response.json();
+                })
+                .then(session => {
+                    const adminLink =
+                        document.getElementById("adminNavLink");
+
+                    const adminCard =
+                        document.getElementById("adminFeatureCard");
+
+                    const isAdmin =
+                        session.loggedIn &&
+                        session.role === "ADMIN";
+
+                    if (adminLink) {
+                        adminLink.hidden = !isAdmin;
+                    }
+
+                    if (adminCard) {
+                        adminCard.hidden = !isAdmin;
+                    }
+                })
+                .catch(error => {
+                    console.error("Role navigation error:", error);
+                });
+        }
+
+        configureRoleNavigation();
+
         function searchLocation() {
 
             const location =
@@ -856,7 +876,7 @@
                 }
             );
     </script>
-<script src="chatbot.js"></script>
+    <script src="chatbot.js"></script>
 
 </body>
 

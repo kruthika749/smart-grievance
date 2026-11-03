@@ -722,6 +722,215 @@
                 align-items: flex-start;
             }
         }
+        /* FIX: ADMIN DASHBOARD HEADER AND LOGO */
+        
+        .navbar {
+            width: 100%;
+            padding: 15px 4%;
+            background: var(--cream);
+            overflow: visible;
+        }
+        
+        .navbar .nav-container {
+            width: 100%;
+            max-width: 1450px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .navbar .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            text-decoration: none;
+            color: var(--dark);
+        }
+        
+        .navbar .logo-symbol {
+            width: 48px !important;
+            height: 48px !important;
+            max-width: 48px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        
+        .navbar .brand-text h1 {
+            font-size: 22px;
+            margin: 0;
+            color: var(--dark);
+        }
+        
+        .navbar .brand-text h1 span {
+            color: var(--terracotta);
+        }
+        
+        .navbar .brand-text p {
+            font-size: 10px;
+            margin: 4px 0 0;
+            color: var(--muted);
+        }
+        
+        .navbar .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        
+        .navbar .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        
+        .navbar .nav-links a:hover {
+            color: var(--terracotta);
+        }
+        
+        .navbar .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        
+        .navbar .auth-links a {
+            display: inline-block;
+            padding: 9px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .navbar .login-link {
+            color: var(--terracotta);
+            border: 1px solid var(--terracotta);
+        }
+        
+        .navbar .register-link {
+            background: var(--terracotta);
+            color: white;
+        }
+        
+        @media (max-width: 900px) {
+            .navbar .nav-container {
+                justify-content: center;
+            }
+            .navbar .nav-links {
+                gap: 12px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .navbar .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .navbar .brand {
+                justify-content: center;
+            }
+            .navbar .nav-links {
+                justify-content: center;
+            }
+            .navbar .auth-links {
+                justify-content: center;
+            }
+        }
+        /* Citizen evidence and clickable hotspot details */
+        
+        .hotspot-bubble {
+            cursor: pointer;
+        }
+        
+        .hotspot-bubble:focus {
+            outline: 4px solid var(--dark);
+            outline-offset: 4px;
+        }
+        
+        .hotspot-bubble.selected {
+            outline: 4px solid var(--dark);
+            outline-offset: 4px;
+        }
+        
+        .location-grievances {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--beige-light);
+        }
+        
+        .location-grievances h3 {
+            margin: 0 0 6px;
+            color: var(--terracotta-dark);
+        }
+        
+        .location-grievance-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        
+        .location-grievance-card {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--cream);
+        }
+        
+        .location-grievance-card p {
+            margin: 6px 0;
+        }
+        
+        .evidence-display {
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            background: var(--beige-light);
+        }
+        
+        .evidence-display a {
+            color: var(--terracotta-dark);
+            font-weight: 800;
+        }
+        
+        .resolution-upload {
+            flex-basis: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            background: var(--beige-light);
+        }
+        
+        .resolution-upload label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+        
+        .resolution-upload input {
+            max-width: 100%;
+        }
+        
+        .resolution-upload small {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+        }
     </style>
 
 </head>
@@ -730,7 +939,7 @@
 <body>
 
 
-   <!-- =========================================================
+    <!-- =========================================================
          NAVIGATION
          ========================================================= -->
 
@@ -740,11 +949,7 @@
 
             <a href="index.html" class="brand">
 
-                <img
-                    src="logo-symbol.png"
-                    alt="Smart Grievance Logo"
-                    class="logo-symbol"
-                >
+                <img src="logo-symbol.png" alt="Smart Grievance Logo" class="logo-symbol">
 
                 <div class="brand-text">
 
@@ -764,28 +969,24 @@
             <nav class="nav-links">
 
                 <a href="index.html">
-                    <span class="nav-icon">⌂</span>
-                    Home
+                    <span class="nav-icon">⌂</span> Home
                 </a>
 
                 <a href="submit.html" class="active">
-                    <span class="nav-icon">▤</span>
-                    Submit Grievance
+                    <span class="nav-icon">▤</span> Submit Grievance
                 </a>
 
                 <a href="view-grievances.html">
-                    <span class="nav-icon">☷</span>
-                    View Grievances
+                    <span class="nav-icon">☷</span> View Grievances
                 </a>
 
                 <a href="my-grievances.html">
-                    <span class="nav-icon">◉</span>
-                    My Grievances
+                    <span class="nav-icon">◉</span> My Grievances
                 </a>
 
-                <a href="admin.html">
-                    <span class="nav-icon">⚙</span>
-                    Admin
+                <a href="admin.html" id="adminNavLink" hidden></a>
+
+                <span class="nav-icon">⚙</span> Admin
                 </a>
 
             </nav>
@@ -793,17 +994,11 @@
 
             <div class="auth-links">
 
-                <a
-                    href="login.html"
-                    class="login-link"
-                >
+                <a href="login.html" class="login-link">
                     Login
                 </a>
 
-                <a
-                    href="register.html"
-                    class="register-link"
-                >
+                <a href="register.html" class="register-link">
                     Register
                 </a>
 
@@ -1040,6 +1235,16 @@
 
             </div>
 
+            <div id="locationGrievances" class="location-grievances">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <div>
+                        <h3 id="locationGrievancesTitle">Grievances at selected location</h3>
+                        <p id="locationGrievancesCount"></p>
+                    </div>
+                    <button type="button" class="update-btn" onclick="closeLocationGrievances()">Close</button>
+                </div>
+                <div id="locationGrievanceList" class="location-grievance-list"></div>
+            </div>
 
             <div class="hotspot-note">
 
@@ -1162,9 +1367,9 @@
 
     <script>
         /* =========================================================
-                                                                                                                           ALL 19 DEPARTMENTS
-                                                                                                                           These are the departments already defined in your backend.
-                                                                                                                           ========================================================= */
+                                                                                                                                                                   ALL 19 DEPARTMENTS
+                                                                                                                                                                   These are the departments already defined in your backend.
+                                                                                                                                                                   ========================================================= */
 
         const departments = [
 
@@ -1688,6 +1893,19 @@
                 bubble.style.height =
                     size + "px";
 
+                bubble.setAttribute("role", "button");
+                bubble.setAttribute("tabindex", "0");
+                bubble.setAttribute("aria-label", "View grievances at " + location);
+                bubble.addEventListener("click", function() {
+                    showLocationGrievances(location, bubble);
+                });
+                bubble.addEventListener("keydown", function(event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        showLocationGrievances(location, bubble);
+                    }
+                });
+
 
                 bubble.innerHTML = `
 
@@ -1716,6 +1934,88 @@
 
         }
 
+
+
+        function showLocationGrievances(location, selectedBubble) {
+            const panel = document.getElementById("locationGrievances");
+            const title = document.getElementById("locationGrievancesTitle");
+            const count = document.getElementById("locationGrievancesCount");
+            const list = document.getElementById("locationGrievanceList");
+
+            document.querySelectorAll(".hotspot-bubble.selected").forEach(function(bubble) {
+                bubble.classList.remove("selected");
+            });
+            selectedBubble.classList.add("selected");
+
+            const matching = grievances.filter(function(g) {
+                return (g.location || "").trim().toLowerCase() === location.trim().toLowerCase();
+            });
+
+            title.textContent = "Grievances at " + location;
+            count.textContent = matching.length + " grievance(s) submitted at this location.";
+            list.innerHTML = "";
+
+            if (matching.length === 0) {
+                const empty = document.createElement("p");
+                empty.textContent = "No grievances found for this location.";
+                list.appendChild(empty);
+            } else {
+                matching.forEach(function(g) {
+                    const card = document.createElement("div");
+                    card.className = "location-grievance-card";
+
+                    const heading = document.createElement("strong");
+                    heading.textContent = "Grievance #" + g.id;
+                    card.appendChild(heading);
+
+                    const description = document.createElement("p");
+                    description.textContent = g.grievance || "No description";
+                    card.appendChild(description);
+
+                    const details = document.createElement("p");
+                    details.className = "location-grievance-meta";
+                    details.textContent =
+                        "Citizen: " + (g.name || "N/A") +
+                        " | Category: " + (g.category || "N/A") +
+                        " | Priority: " + (g.priority || "N/A") +
+                        " | Status: " + (g.status || "Pending");
+                    card.appendChild(details);
+
+                    const department = document.createElement("p");
+                    department.className = "location-grievance-meta";
+                    department.textContent = "Department: " + (g.department || "Not assigned");
+                    card.appendChild(department);
+
+                    if (g.evidence) {
+                        const evidence = document.createElement("p");
+                        evidence.className = "evidence-display";
+                        const link = document.createElement("a");
+                        link.href = "/evidence/" + encodeURIComponent(g.evidence);
+                        link.target = "_blank";
+                        link.rel = "noopener";
+                        link.textContent = "View citizen supporting evidence";
+                        evidence.appendChild(link);
+                        card.appendChild(evidence);
+                    }
+
+                    list.appendChild(card);
+                });
+            }
+
+            panel.style.display = "block";
+            panel.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+
+        function closeLocationGrievances() {
+            const panel = document.getElementById("locationGrievances");
+            if (panel) panel.style.display = "none";
+            document.querySelectorAll(".hotspot-bubble.selected").forEach(function(bubble) {
+                bubble.classList.remove("selected");
+            });
+        }
 
         /* =========================================================
            LOAD ALL GRIEVANCES
@@ -1894,75 +2194,75 @@
             filtered.forEach(function(g) {
 
 
-                const card =
-                    document.createElement("div");
+                        const card =
+                            document.createElement("div");
 
 
-                card.className =
-                    "grievance-card";
+                        card.className =
+                            "grievance-card";
 
 
-                let statusClass =
-                    "status-other";
+                        let statusClass =
+                            "status-other";
 
 
-                if (
-                    g.status &&
-                    g.status.toLowerCase() ===
-                    "pending"
-                ) {
+                        if (
+                            g.status &&
+                            g.status.toLowerCase() ===
+                            "pending"
+                        ) {
 
-                    statusClass =
-                        "status-pending";
+                            statusClass =
+                                "status-pending";
 
-                }
-
-
-                if (
-                    g.status &&
-                    g.status.toLowerCase() ===
-                    "in progress"
-                ) {
-
-                    statusClass =
-                        "status-progress";
-
-                }
+                        }
 
 
-                if (
-                    g.status &&
-                    g.status.toLowerCase() ===
-                    "resolved"
-                ) {
+                        if (
+                            g.status &&
+                            g.status.toLowerCase() ===
+                            "in progress"
+                        ) {
 
-                    statusClass =
-                        "status-resolved";
+                            statusClass =
+                                "status-progress";
 
-                }
-
-
-                const department =
-                    g.department ||
-                    "Department pending assignment";
+                        }
 
 
-                const category =
-                    g.category ||
-                    "Not classified";
+                        if (
+                            g.status &&
+                            g.status.toLowerCase() ===
+                            "resolved"
+                        ) {
+
+                            statusClass =
+                                "status-resolved";
+
+                        }
 
 
-                const priority =
-                    g.priority ||
-                    "Not assigned";
+                        const department =
+                            g.department ||
+                            "Department pending assignment";
 
 
-                const escalation =
-                    g.escalationStatus ||
-                    "Not Escalated";
+                        const category =
+                            g.category ||
+                            "Not classified";
 
 
-                card.innerHTML = `
+                        const priority =
+                            g.priority ||
+                            "Not assigned";
+
+
+                        const escalation =
+                            g.escalationStatus ||
+                            "Not Escalated";
+
+
+                        card.innerHTML = `
 
             <div class="grievance-header">
 
@@ -2102,6 +2402,14 @@
 
             </div>
 
+            <div class="evidence-display">
+                <strong>Citizen Supporting Evidence:</strong>
+                ${
+                    g.evidence
+                    ? `<a href="/evidence/${encodeURIComponent(g.evidence)}" target="_blank" rel="noopener">View / Download submitted evidence</a>`
+                    : `<span>No supporting evidence uploaded by citizen.</span>`
+                }
+            </div>
 
             <div class="status-control">
 
@@ -2156,6 +2464,12 @@
 
                 </button>
 
+                <div class="resolution-upload">
+                    <label for="resolutionEvidence-${g.id}">Attach Resolution Evidence (Optional)</label>
+                    <input type="file" id="resolutionEvidence-${g.id}" accept=".jpg,.jpeg,.png,.pdf">
+                    <small>Upload a photo or PDF showing completed work. Optional — status can be updated without a file.</small>
+                </div>
+
             </div>
 
         `;
@@ -2207,76 +2521,52 @@
 
 
         /* =========================================================
-           UPDATE GRIEVANCE STATUS
+           UPDATE GRIEVANCE STATUS WITH OPTIONAL RESOLUTION FILE
            ========================================================= */
 
         function updateStatus(id) {
+            const select = document.getElementById("status-" + id);
+            if (!select) return;
 
+            const selectedStatus = select.value;
+            const input = document.getElementById("resolutionEvidence-" + id);
+            const file = input && input.files ? input.files[0] : null;
 
-            const select =
-                document.getElementById(
-                    "status-" + id
-                );
-
-
-            if (!select) {
-
-                return;
-
+            if (file) {
+                const allowed = ["image/jpeg", "image/png", "application/pdf"];
+                if (!allowed.includes(file.type)) {
+                    alert("Please upload a JPG, PNG or PDF file.");
+                    return;
+                }
+                if (file.size > 10 * 1024 * 1024) {
+                    alert("Resolution evidence must be 10 MB or smaller.");
+                    return;
+                }
             }
 
+            const formData = new FormData();
+            formData.append("status", selectedStatus);
+            if (file) formData.append("resolutionEvidence", file);
 
-            const selectedStatus =
-                select.value;
-
-
-            fetch(
-                "/grievances/" +
-                id +
-                "/status?status=" +
-                encodeURIComponent(
-                    selectedStatus
-                ), {
-                    method: "PUT"
-                }
-            )
-
+            fetch("/grievances/" + id + "/status", {
+                method: "PUT",
+                body: formData
+            })
             .then(function(response) {
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        "Failed to update status"
-                    );
-
-                }
-
-                return response.text();
-
+                return response.text().then(function(message) {
+                    if (!response.ok) throw new Error(message || "Failed to update status");
+                    return message;
+                });
             })
-
             .then(function(message) {
-
-                populateDepartmentFilter();
-
                 alert(message);
-
                 loadAnalytics();
-
                 loadGrievances();
-
             })
-
             .catch(function(error) {
-
                 console.error(error);
-
-                alert(
-                    "Unable to update grievance status."
-                );
-
+                alert(error.message || "Unable to update grievance status.");
             });
-
         }
 
 
