@@ -7,6 +7,8 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Locale;
 
+import org.tribuo.classification.evaluation.LabelEvaluation;
+import org.tribuo.classification.evaluation.LabelEvaluator;
 import org.tribuo.Model;
 import org.tribuo.MutableDataset;
 import org.tribuo.classification.Label;
@@ -30,7 +32,7 @@ public class PriorityModel {
         System.out.println("========================================");
 
         Path datasetPath = Paths.get(
-                "src/main/resources/ml/smart_grievance_training_data_1000.csv");
+                "smart-grievance/src/main/resources/ml/dataset_working/smart_grievance_training_data.csv");
 
         TokenPipeline textPipeline =
                 new TokenPipeline(
@@ -102,13 +104,26 @@ public class PriorityModel {
                 trainer.train(trainData);
 
         System.out.println();
+        System.out.println("Priority model trained successfully!");
+        
+        LabelEvaluator evaluator = new LabelEvaluator();
+                
+        LabelEvaluation evaluation =
+                evaluator.evaluate(model, testData);
+                
+        System.out.println();
+        System.out.println("========================================");
+        System.out.println(" PRIORITY MODEL EVALUATION RESULTS");
+        System.out.println("========================================");
+                
         System.out.println(
-                "Priority model trained successfully!");
+                LabelEvaluation.toFormattedString(evaluation));
+
 
         // Save the trained priority model
         Path modelPath =
                 Paths.get(
-                        "src/main/resources/ml/priority-model.tribuo");
+                        "smart-grievance/src/main/resources/ml/priority-model-candidate.tribuo");
 
         try (OutputStream outputStream =
                      Files.newOutputStream(modelPath)) {

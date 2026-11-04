@@ -8,6 +8,8 @@ import java.util.Optional;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
+import org.springframework.boot.CommandLineRunner;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -80,4 +82,15 @@ public class LoginController {
 
         return response;
     }
+
+    @org.springframework.context.annotation.Bean
+public CommandLineRunner generateAdminPasswordHash() {
+    return args -> {
+        BCryptPasswordEncoder encoder =
+                new BCryptPasswordEncoder();
+
+        System.out.println("ADMIN PASSWORD HASH:");
+        System.out.println(encoder.encode("Admin@12345"));
+    };
+}
 }

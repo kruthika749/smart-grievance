@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Grievance</title>
+
+    <style>
+        :root {
+            --terracotta: #B65335;
+            --terracotta-dark: #913F2A;
+            --terracotta-light: #E9C8B8;
+            --olive: #59613D;
+            --olive-dark: #3F472B;
+            --olive-light: #DCE0C9;
+            --beige: #F3E8D7;
+            --beige-light: #FAF4EA;
+            --cream: #FFFDF8;
+            --dark: #20231D;
+            --text: #34362F;
+            --muted: #6E6A60;
+            --border: #D9C8B1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--beige-light);
+            color: var(--text);
+        }
+
+        header.navbar {
+            width: 100%;
+            min-height: 76px;
+            padding: 10px 4%;
+            background: var(--cream);
+            box-shadow: 0 3px 14px rgba(72, 55, 38, 0.08);
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1450px;
+            min-height: 56px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .logo-symbol {
+            display: block;
+            width: 48px !important;
+            height: 48px !important;
+            min-width: 48px;
+            max-width: 48px !important;
+            max-height: 48px !important;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 22px;
+            line-height: 1.2;
+        }
+
+        .brand-text h1 span {
+            color: var(--terracotta);
+        }
+
+        .brand-text p {
+            margin: 4px 0 0;
+            font-size: 9px;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+        }
+
+        nav.nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        nav.nav-links a,
+        .auth-links a {
+            padding: 10px 11px;
+            border-radius: 8px;
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        nav.nav-links a:hover,
+        nav.nav-links a.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .auth-links .register-link {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1450px;
+            margin: 30px auto 45px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--cream), var(--beige));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            color: var(--dark);
+        }
+
+        .hero p {
+            margin: 0;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: var(--olive-light);
+            color: var(--olive-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--olive);
+            border-radius: 50%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .stat-icon {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .stat-number {
+            margin-top: 8px;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--dark);
+            overflow-wrap: anywhere;
+        }
+
+        .section {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            min-width: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            margin: 0;
+            font-size: 21px;
+            color: var(--dark);
+        }
+
+        .section-description {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .department-card {
+            min-width: 0;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fffdf8, #f7eddf);
+            overflow-wrap: anywhere;
+        }
+
+        .department-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .department-name {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .department-count {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            height: 38px;
+            padding: 0 8px;
+            border-radius: 50%;
+            background: var(--olive);
+            color: white;
+            font-weight: 900;
+        }
+
+        .department-card.has-grievances .department-count {
+            background: var(--terracotta);
+        }
+
+        .department-status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .department-bar {
+            height: 7px;
+            margin-top: 12px;
+            background: var(--beige);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .department-bar-fill {
+            height: 100%;
+            background: var(--terracotta);
+        }
+
+        .hotspot-summary {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .summary-pill {
+            padding: 9px 12px;
+            border-radius: 20px;
+            background: var(--beige);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .hotspot-area {
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background-color: var(--beige-light);
+            background-image:
+                linear-gradient(rgba(217, 200, 177, .25) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(217, 200, 177, .25) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .hotspot-bubble {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 105px;
+            height: 105px;
+            border: 4px solid white;
+            border-radius: 50%;
+            color: white;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .12);
+        }
+
+        .hotspot-bubble.hotspot {
+            background: var(--terracotta);
+        }
+
+        .hotspot-bubble.normal {
+            background: var(--olive);
+        }
+
+        .bubble-count {
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .bubble-location {
+            max-width: 85px;
+            padding: 0 4px;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .management-tools {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            flex: 1 1 260px;
+            min-width: 0;
+        }
+
+        .search-box input,
+        .filter-select {
+            width: 100%;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--beige-light);
+            color: var(--dark);
+            font-size: 13px;
+        }
+
+        .filter-select {
+            width: auto;
+            min-width: 160px;
+        }
+
+        .grievance-list {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 15px;
+        }
+
+        .grievance-card {
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: #fffdf8;
+            overflow-wrap: anywhere;
+        }
+
+        .grievance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .grievance-id {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--terracotta-dark);
+        }
+
+        .grievance-title {
+            margin-top: 5px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            padding: 7px 11px;
+            border-radius: 18px;
+            background: var(--beige);
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .status-pending {
+            background: #F5DFC9;
+            color: #8A4B25;
+        }
+
+        .status-progress {
+            background: var(--olive-light);
+            color: var(--olive-dark);
+        }
+
+        .status-resolved {
+            background: #DDE9D7;
+            color: #3C6336;
+        }
+
+        .grievance-details {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .detail-box {
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid rgba(217, 200, 177, .65);
+            border-radius: 9px;
+            background: var(--beige-light);
+        }
+
+        .detail-label {
+            margin-bottom: 5px;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .detail-value {
+            font-size: 12px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .status-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .status-control label {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .status-control select {
+            padding: 9px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+        }
+
+        .update-btn,
+        .refresh-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--terracotta);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .update-btn:hover,
+        .refresh-btn:hover {
+            background: var(--terracotta-dark);
+        }
+
+        .management-message {
+            padding: 16px;
+            color: var(--muted);
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            color: var(--terracotta-dark);
+            font-weight: 800;
+        }
+
+        footer {
+            padding: 20px;
+            background: var(--terracotta-dark);
+            color: white;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 1100px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            nav.nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .grievance-details {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            header.navbar {
+                padding: 12px 4%;
+            }
+
+            .nav-container {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav.nav-links {
+                order: 0;
+            }
+
+            nav.nav-links a {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .auth-links {
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 18px;
+            }
+
+            .hero,
+            .section {
+                padding: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .department-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .filter-select {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+
+            .status-control select,
+            .status-control button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .brand-text h1 {
+                font-size: 19px;
+            }
+
+            .brand-text p {
+                font-size: 8px;
+            }
+
+            .stats-grid,
+            .grievance-details {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="brand">
+            <img src="logo-symbol.png" alt="Smart Grievance Logo" class="logo-symbol">
+            <div class="brand-text">
+                <h1>Smart <span>Grievance</span></h1>
+                <p>A CLEANER, GREENER BENGALURU</p>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">⌂ Home</a>
+            <a href="submit.html">▤ Submit Grievance</a>
+            <a href="view-grievances.html">☷ View Grievances</a>
+            <a href="my-grievances.html">◉ My Grievances</a>
+            <a href="admin.html" class="active">⚙ Admin</a>
+        </nav>
+
+        <div class="auth-links">
+            <a href="login.html">Login</a>
+            <a href="register.html" class="register-link">Register</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <h2>Admin Dashboard</h2>
+        <p>Monitor civic grievances, department activity, community hotspots and grievance resolution.</p>
+        <div class="live-status">
+            <span class="live-dot"></span>
+            Dashboard data
+        </div>
+        <button class="refresh-btn" type="button" onclick="refreshDashboard()">Refresh Dashboard</button>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-label">TOTAL GRIEVANCES</div>
+            <div class="stat-number" id="totalCount">0</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-label">PENDING</div>
+            <div class="stat-number" id="pendingCount">0</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">🔧</div>
+            <div class="stat-label">IN PROGRESS</div>
+            <div class="stat-number" id="inProgressCount">0</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">RESOLVED</div>
+            <div class="stat-number" id="resolvedCount">0</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-label">ESCALATED</div>
+            <div class="stat-number" id="escalatedCount">0</div>
+        </article>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h3>Department Intelligence</h3>
+                <p class="section-description">Grievances grouped by their assigned department.</p>
+            </div>
+        </div>
+        <div id="departmentGrid" class="department-grid">
+            <div class="management-message">Loading department information...</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h3>Civic Hotspot &amp; Location Intelligence</h3>
+                <p class="section-description">Locations with concentrated grievance activity.</p>
+            </div>
+            <div class="hotspot-summary">
+                <div class="summary-pill" id="hotspotSummary">🔥 0 Civic Hotspots</div>
+                <div class="summary-pill" id="locationSummary">📍 0 Locations</div>
+            </div>
+        </div>
+        <div id="hotspotArea" class="hotspot-area">
+            <div class="management-message">Loading location information...</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h3>Grievance Management</h3>
+                <p class="section-description">Search grievances and update their status.</p>
+            </div>
+        </div>
+
+        <div class="management-tools">
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="grievanceSearch"
+                    placeholder="Search by grievance, location, name or department..."
+                    oninput="displayGrievances()"
+                >
+            </div>
+
+            <select id="departmentFilter" class="filter-select" onchange="displayGrievances()">
+                <option value="ALL">All Departments</option>
+            </select>
+
+            <select id="statusFilter" class="filter-select" onchange="displayGrievances()">
+                <option value="ALL">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+
+        <div id="managementMessage" class="management-message">Loading grievances...</div>
+        <div id="grievanceList" class="grievance-list"></div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Smart Grievance Portal | Intelligent Civic Grievance Management</p>
+</footer>
+
+<script>
+"use strict";
+
+const departments = [
+    { name: "Roads & Infrastructure", icon: "🛣️" },
+    { name: "Water Supply", icon: "💧" },
+    { name: "Electricity Department", icon: "⚡" },
+    { name: "Solid Waste Management", icon: "♻️" },
+    { name: "Drainage & Sewage", icon: "🚰" },
+    { name: "Streetlight Department", icon: "💡" },
+    { name: "Public Safety Department", icon: "🛡️" },
+    { name: "Health Department", icon: "🏥" },
+    { name: "Education Department", icon: "🎓" },
+    { name: "Public Transport", icon: "🚌" },
+    { name: "Traffic Management", icon: "🚦" },
+    { name: "Public Toilet Maintenance", icon: "🚻" },
+    { name: "Parks & Horticulture", icon: "🌳" },
+    { name: "Animal Control", icon: "🐾" },
+    { name: "Environment Department", icon: "🌱" },
+    { name: "Housing Department", icon: "🏠" },
+    { name: "Accessibility Services", icon: "♿" },
+    { name: "Municipal Services", icon: "🏛️" },
+    { name: "General Grievance Cell", icon: "📢" }
+];
+
+let grievances = [];
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[character];
+    });
+}
+
+function formatDate(value) {
+    if (!value) return "N/A";
+
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString();
+}
+
+async function fetchJson(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: "same-origin",
+        ...options
+    });
+
+    if (response.status === 401) {
+        window.location.href = "/login.html";
+        throw new Error("Please log in to continue.");
+    }
+
+    if (response.status === 403) {
+        throw new Error("Administrator access required.");
+    }
+
+    if (!response.ok) {
+        throw new Error("Request failed with status " + response.status);
+    }
+
+    return response.json();
+}
+
+function updateStatistics() {
+    const countStatus = status => grievances.filter(
+        g => String(g.status || "").toLowerCase() === status.toLowerCase()
+    ).length;
+
+    document.getElementById("totalCount").textContent = grievances.length;
+    document.getElementById("pendingCount").textContent = countStatus("Pending");
+    document.getElementById("inProgressCount").textContent = countStatus("In Progress");
+    document.getElementById("resolvedCount").textContent = countStatus("Resolved");
+
+    document.getElementById("escalatedCount").textContent = grievances.filter(g =>
+        String(g.escalationStatus || "").toLowerCase().includes("escalat")
+        && !String(g.escalationStatus || "").toLowerCase().includes("not escalat")
+    ).length;
+}
+
+function populateDepartmentFilter() {
+    const filter = document.getElementById("departmentFilter");
+    const selectedValue = filter.value;
+    const names = new Set(departments.map(d => d.name));
+
+    grievances.forEach(g => {
+        if (g.department) names.add(g.department);
+    });
+
+    filter.innerHTML = '<option value="ALL">All Departments</option>';
+
+    [...names].sort().forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        filter.appendChild(option);
+    });
+
+    if ([...filter.options].some(option => option.value === selectedValue)) {
+        filter.value = selectedValue;
+    }
+}
+
+function displayDepartments() {
+    const container = document.getElementById("departmentGrid");
+    container.innerHTML = "";
+
+    const counts = {};
+
+    grievances.forEach(g => {
+        const name = g.department || "General Grievance Cell";
+        counts[name] = (counts[name] || 0) + 1;
+    });
+
+    const allDepartments = new Set(departments.map(d => d.name));
+    Object.keys(counts).forEach(name => allDepartments.add(name));
+
+    const maxCount = Math.max(1, ...Object.values(counts));
+
+    [...allDepartments].sort().forEach(name => {
+        const department = departments.find(d => d.name === name);
+        const count = counts[name] || 0;
+        const card = document.createElement("article");
+
+        card.className = "department-card" + (count > 0 ? " has-grievances" : "");
+
+        card.innerHTML = `
+            <div class="department-top">
+                <div class="department-name">${department ? department.icon + " " : ""}${escapeHtml(name)}</div>
+                <div class="department-count">${count}</div>
+            </div>
+            <div class="department-status">
+                ${count} grievance${count === 1 ? "" : "s"}
+            </div>
+            <div class="department-bar">
+                <div class="department-bar-fill" style="width:${(count / maxCount) * 100}%"></div>
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+function displayHotspots() {
+    const area = document.getElementById("hotspotArea");
+    const locationCounts = {};
+
+    grievances.forEach(g => {
+        const location = String(g.location || "").trim() || "Location not specified";
+        locationCounts[location] = (locationCounts[location] || 0) + 1;
+    });
+
+    const locations = Object.entries(locationCounts).sort((a, b) => b[1] - a[1]);
+    const hotspotCount = locations.filter(([, count]) => count >= 3).length;
+
+    document.getElementById("hotspotSummary").textContent =
+        "🔥 " + hotspotCount + " Civic Hotspots";
+
+    document.getElementById("locationSummary").textContent =
+        "📍 " + locations.length + " Locations";
+
+    area.innerHTML = "";
+
+    if (!locations.length) {
+        area.innerHTML = '<div class="management-message">No location data available.</div>';
+        return;
+    }
+
+    locations.forEach(([location, count]) => {
+        const bubble = document.createElement("div");
+        bubble.className = "hotspot-bubble " + (count >= 3 ? "hotspot" : "normal");
+        bubble.title = location;
+
+        bubble.innerHTML = `
+            <div class="bubble-count">${count}</div>
+            <div class="bubble-location">${escapeHtml(location)}</div>
+        `;
+
+        area.appendChild(bubble);
+    });
+}
+
+function displayGrievances() {
+    const list = document.getElementById("grievanceList");
+    const message = document.getElementById("managementMessage");
+
+    const search = document.getElementById("grievanceSearch").value.toLowerCase().trim();
+    const status = document.getElementById("statusFilter").value;
+    const department = document.getElementById("departmentFilter").value;
+
+    const filtered = grievances.filter(g => {
+        const searchable = [
+            g.id, g.name, g.email, g.grievance,
+            g.location, g.department, g.category, g.priority
+        ].join(" ").toLowerCase();
+
+        return (!search || searchable.includes(search))
+            && (status === "ALL" || String(g.status || "").toLowerCase() === status.toLowerCase())
+            && (department === "ALL" || String(g.department || "").toLowerCase() === department.toLowerCase());
+    });
+
+    list.innerHTML = "";
+
+    if (!filtered.length) {
+        message.textContent = grievances.length
+            ? "No grievances match your search."
+            : "No grievances found.";
+        message.className = "management-message";
+        return;
+    }
+
+    message.textContent = "Showing " + filtered.length + " grievance" + (filtered.length === 1 ? "" : "s");
+    message.className = "management-message";
+
+    filtered.forEach(g => {
+        const card = document.createElement("article");
+        card.className = "grievance-card";
+
+        const statusText = g.status || "Pending";
+        let statusClass = "status-badge";
+
+        if (statusText.toLowerCase() === "pending") {
+            statusClass += " status-pending";
+        } else if (statusText.toLowerCase() === "in progress") {
+            statusClass += " status-progress";
+        } else if (statusText.toLowerCase() === "resolved") {
+            statusClass += " status-resolved";
+        }
+
+        const grievanceId = escapeHtml(g.id);
+
+        card.innerHTML = `
+            <div class="grievance-header">
+                <div>
+                    <div class="grievance-id">Grievance #${grievanceId}</div>
+                    <div class="grievance-title">${escapeHtml(g.grievance || "No grievance description")}</div>
+                </div>
+                <div class="${statusClass}">${escapeHtml(statusText)}</div>
+            </div>
+
+            <div class="grievance-details">
+                <div class="detail-box">
+                    <div class="detail-label">Citizen</div>
+                    <div class="detail-value">${escapeHtml(g.name || "N/A")}</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">${escapeHtml(g.location || "N/A")}</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Category</div>
+                    <div class="detail-value">${escapeHtml(g.category || "Not classified")}</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Priority</div>
+                    <div class="detail-value">${escapeHtml(g.priority || "Not assigned")}</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Department</div>
+                    <div class="detail-value">${escapeHtml(g.department || "Not assigned")}</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">SLA</div>
+                    <div class="detail-value">${escapeHtml(g.slaHours ? g.slaHours + " hours" : "N/A")}</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Escalation</div>
+                    <div class="detail-value">${escapeHtml(g.escalationStatus || "Not escalated")}</div>
+                </div>
+                <div class="detail-box">
+                    <div class="detail-label">Deadline</div>
+                    <div class="detail-value">${escapeHtml(formatDate(g.deadline || g.slaDeadline))}</div>
+                </div>
+            </div>
+
+            <div class="status-control">
+                <label for="status-${grievanceId}">Change Status:</label>
+                <select id="status-${grievanceId}">
+                    <option value="Pending" ${statusText === "Pending" ? "selected" : ""}>Pending</option>
+                    <option value="In Progress" ${statusText === "In Progress" ? "selected" : ""}>In Progress</option>
+                    <option value="Resolved" ${statusText === "Resolved" ? "selected" : ""}>Resolved</option>
+                </select>
+                <button class="update-btn" type="button">Update Status</button>
+            </div>
+        `;
+
+        card.querySelector(".update-btn").addEventListener("click", () => updateStatus(g.id));
+        list.appendChild(card);
+    });
+}
+
+async function loadGrievances() {
+    const message = document.getElementById("managementMessage");
+    message.textContent = "Loading grievances...";
+    message.className = "management-message";
+
+    try {
+        const data = await fetchJson("/grievances");
+        grievances = Array.isArray(data) ? data : [];
+
+        updateStatistics();
+        populateDepartmentFilter();
+        displayDepartments();
+        displayHotspots();
+        displayGrievances();
+    } catch (error) {
+        console.error("Grievance loading failed:", error);
+        message.textContent = error.message || "Unable to load grievances.";
+        message.className = "management-message error";
+
+        document.getElementById("departmentGrid").innerHTML =
+            '<div class="management-message error">Unable to load department information.</div>';
+
+        document.getElementById("hotspotArea").innerHTML =
+            '<div class="management-message error">Unable to load location information.</div>';
+    }
+}
+
+async function updateStatus(id) {
+    const select = document.getElementById("status-" + id);
+    if (!select) return;
+
+    const selectedStatus = select.value;
+
+    try {
+        const response = await fetch(
+            "/grievances/" + encodeURIComponent(id) +
+            "/status?status=" + encodeURIComponent(selectedStatus),
+            {
+                method: "PUT",
+                credentials: "same-origin"
+            }
+        );
+
+        if (response.status === 401) {
+            window.location.href = "/login.html";
+            return;
+        }
+
+        if (response.status === 403) {
+            throw new Error("Administrator access required.");
+        }
+
+        if (!response.ok) {
+            throw new Error("Failed to update status. HTTP " + response.status);
+        }
+
+        alert("Grievance status updated successfully.");
+        await loadGrievances();
+    } catch (error) {
+        console.error("Status update failed:", error);
+        alert(error.message || "Unable to update grievance status.");
+    }
+}
+
+async function refreshDashboard() {
+    await loadGrievances();
+}
+
+window.addEventListener("DOMContentLoaded", refreshDashboard);
+</script>
+</body>
+</html>

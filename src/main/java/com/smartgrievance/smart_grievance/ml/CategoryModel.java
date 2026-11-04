@@ -32,7 +32,7 @@ public class CategoryModel {
         System.out.println("========================================");
 
         Path datasetPath = Paths.get(
-                "src/main/resources/ml/smart_grievance_training_data_1000.csv");
+                "smart-grievance/src/main/resources/ml/dataset_working/smart_grievance_training_data.csv");
 
         // Create 1-gram and 2-gram text features
         TokenPipeline textPipeline =
@@ -134,7 +134,7 @@ public class CategoryModel {
         // Save the model
         Path modelPath =
                 Paths.get(
-                        "src/main/resources/ml/category-model.tribuo");
+                         "smart-grievance/src/main/resources/ml/category-model-candidate.tribuo");
 
         try (OutputStream outputStream =
                      Files.newOutputStream(modelPath)) {
