@@ -462,22 +462,57 @@ public class HomeController {
         return readUploadedEvidence("resolution-evidence", filename);
     }
 
-    private ResponseEntity<byte[]> readUploadedEvidence(String folder, String filename)
-            throws IOException {
-        Path base = Paths.get("uploads", folder).toAbsolutePath().normalize();
-        Path file = base.resolve(filename).normalize();
+   private ResponseEntity<byte[]> readUploadedEvidence(
+        String folder, String filename) throws IOException {
 
-        if (!file.startsWith(base) || !Files.exists(file) || !Files.isRegularFile(file)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Evidence file not found.");
-        }
+    // Prevent invalid folder names and path traversal.
+    if (!List.of("evidence", "resolution-evidence").contains(folder)
+            || filename == null
+            || filename.contains("/")
+            || filename.contains("\\")
+            || filename.contains("..")) {
 
-        String safeName = file.getFileName().toString().replace("\"", "");
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "inline; filename=\"" + safeName + "\"")
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .body(Files.readAllBytes(file));
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST, "Invalid evidence file path.");
     }
+
+    // Resolve the upload directory from the application working directory.
+    Path base = Paths.get(
+            System.getProperty("user.dir"),
+            "uploads",
+            folder
+    ).toAbsolutePath().normalize();
+
+    Path file = base.resolve(filename).normalize();
+
+    System.out.println("Evidence directory: " + base);
+    System.out.println("Requested evidence file: " + file);
+    System.out.println("File exists: " + Files.exists(file));
+
+    if (!file.startsWith(base)
+            || !Files.exists(file)
+            || !Files.isRegularFile(file)) {
+
+        throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Evidence file not found: " + filename
+        );
+    }
+
+    String contentType = Files.probeContentType(file);
+
+    if (contentType == null) {
+        contentType = "application/octet-stream";
+    }
+
+    return ResponseEntity.ok()
+            .header(
+                    HttpHeaders.CONTENT_DISPOSITION,
+                    "inline; filename=\"" + filename + "\""
+            )
+            .contentType(MediaType.parseMediaType(contentType))
+            .body(Files.readAllBytes(file));
+}
 
     @PutMapping("/grievances/{id}/resolution-evidence")
 public String addResolutionEvidence(
