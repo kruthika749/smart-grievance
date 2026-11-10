@@ -9,8 +9,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.boot.CommandLineRunner;
-
+import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,6 +28,7 @@ public class LoginController {
         this.userRepository = userRepository;
     }
 
+    // Login
     @PostMapping("/login")
     public Map<String, Object> login(
             @RequestParam String mobile,
@@ -41,17 +43,19 @@ public class LoginController {
 
         // Check whether the user exists.
         if (optionalUser.isEmpty()) {
+
             response.put("success", false);
             response.put(
                     "message",
                     "Invalid mobile number or password."
             );
+
             return response;
         }
 
         User user = optionalUser.get();
 
-        // Verify the submitted password against the stored BCrypt hash.
+        // Verify the submitted password.
         if (!passwordEncoder.matches(
                 password,
                 user.getPassword())) {
@@ -61,19 +65,30 @@ public class LoginController {
                     "message",
                     "Invalid mobile number or password."
             );
+
             return response;
         }
 
         // Prevent session fixation.
-        // Change the existing session ID after successful authentication.
         request.changeSessionId();
 
-        // Store verified user details in the server-side session.
-        session.setAttribute("loggedInUserId", user.getId());
-        session.setAttribute("loggedInUserName", user.getName());
-        session.setAttribute("loggedInUserRole", user.getRole());
+        // Store user details in the session.
+        session.setAttribute(
+                "loggedInUserId",
+                user.getId()
+        );
 
-        // Preserve the response expected by login.html.
+        session.setAttribute(
+                "loggedInUserName",
+                user.getName()
+        );
+
+        session.setAttribute(
+                "loggedInUserRole",
+                user.getRole()
+        );
+
+        // Login response.
         response.put("success", true);
         response.put("message", "Login successful!");
         response.put("userId", user.getId());
@@ -83,14 +98,46 @@ public class LoginController {
         return response;
     }
 
-    @org.springframework.context.annotation.Bean
-public CommandLineRunner generateAdminPasswordHash() {
-    return args -> {
-        BCryptPasswordEncoder encoder =
-                new BCryptPasswordEncoder();
+    // Check login session
+    @GetMapping("/session")
+    public Map<String, Object> getSession(
+            HttpSession session) {
 
-        System.out.println("ADMIN PASSWORD HASH:");
-        System.out.println(encoder.encode("Admin@12345"));
-    };
-}
+        Map<String, Object> response = new HashMap<>();
+
+        Object userId =
+                session.getAttribute("loggedInUserId");
+
+        Object role =
+                session.getAttribute("loggedInUserRole");
+
+        response.put(
+                "loggedIn",
+                userId != null
+        );
+
+        response.put(
+                "role",
+                role != null ? role.toString() : ""
+        );
+
+        return response;
+    }
+
+    // Generate admin password hash
+    @Bean
+    public CommandLineRunner generateAdminPasswordHash() {
+
+        return args -> {
+
+            BCryptPasswordEncoder encoder =
+                    new BCryptPasswordEncoder();
+
+            System.out.println("ADMIN PASSWORD HASH:");
+
+            System.out.println(
+                    encoder.encode("Admin@12345")
+            );
+        };
+    }
 }

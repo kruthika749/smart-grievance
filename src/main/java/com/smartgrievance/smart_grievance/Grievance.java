@@ -32,6 +32,9 @@ public class Grievance {
     private String evidence;
 
     private String afterEvidence;
+
+    // Stored filename for optional evidence uploaded by an administrator.
+    private String resolutionEvidence;
     private String category;
     private String categoryReason;
 
@@ -120,6 +123,14 @@ public class Grievance {
 
     public void setEvidence(String evidence) {
         this.evidence = evidence;
+    }
+
+    public String getResolutionEvidence() {
+        return resolutionEvidence;
+    }
+
+    public void setResolutionEvidence(String resolutionEvidence) {
+        this.resolutionEvidence = resolutionEvidence;
     }
 
     public String getAfterEvidence() {

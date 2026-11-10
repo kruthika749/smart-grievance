@@ -9,73 +9,51 @@
     <title>Submit Grievance | Smart Grievance</title>
 
     <style>
-
         /* =========================================================
            SMART GRIEVANCE - SUBMIT PAGE
            Theme: Terracotta + Olive + Beige
            ========================================================= */
-
-        :root {
+        
+         :root {
             --terracotta: #B65335;
             --terracotta-dark: #913F2A;
             --terracotta-light: #E9C8B8;
-
             --olive: #59613D;
             --olive-dark: #3F472B;
             --olive-light: #DCE0C9;
-
             --beige: #F3E8D7;
             --beige-light: #FAF4EA;
             --cream: #FFFDF8;
-
             --dark: #20231D;
             --text: #34362F;
             --muted: #6E6A60;
             --border: #D9C8B1;
-
             --green: #4D6B45;
             --green-light: #E5F0E2;
-
             --yellow: #9A741C;
             --yellow-light: #FFF4D6;
-
             --shadow: 0 12px 35px rgba(63, 71, 43, 0.10);
         }
-
-
         /* =========================================================
            RESET
            ========================================================= */
-
+        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
             min-height: 100vh;
-            background:
-                radial-gradient(
-                    circle at top right,
-                    rgba(233, 200, 184, 0.25),
-                    transparent 28%
-                ),
-                var(--beige-light);
-
+            background: radial-gradient( circle at top right, rgba(233, 200, 184, 0.25), transparent 28%), var(--beige-light);
             color: var(--text);
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
         }
-
-
         /* =========================================================
            NAVBAR
            ========================================================= */
-
+        
         .navbar {
             width: 100%;
             background: rgba(255, 253, 248, 0.98);
@@ -83,1309 +61,935 @@
             position: relative;
             z-index: 100;
         }
-
+        
         .nav-container {
             width: 100%;
             max-width: 1500px;
             min-height: 92px;
             margin: 0 auto;
             padding: 10px 45px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             gap: 22px;
         }
-
+        
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
-
             flex: 0 0 auto;
             min-width: 270px;
-
             text-decoration: none;
         }
-
+        
         .logo-symbol {
             width: 58px;
             height: 58px;
             object-fit: contain;
             display: block;
         }
-
+        
         .brand-text {
             display: flex;
             flex-direction: column;
         }
-
+        
         .brand-text h1 {
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-
+            font-family: Georgia, "Times New Roman", serif;
             font-size: 25px;
             line-height: 1;
             font-weight: 700;
-
             color: var(--terracotta);
         }
-
+        
         .brand-text h1 span {
             color: var(--olive-dark);
         }
-
+        
         .brand-text p {
             margin-top: 5px;
-
             font-size: 11px;
             color: var(--olive-dark);
-
             letter-spacing: .3px;
             white-space: nowrap;
         }
-
+        
         .nav-links {
             display: flex;
             align-items: center;
             justify-content: center;
-
             gap: 4px;
-
             flex: 1;
             margin: 0 auto;
         }
-
+        
         .nav-links a {
             display: flex;
             align-items: center;
             gap: 8px;
-
             padding: 12px 14px;
-
             border-radius: 9px;
-
             text-decoration: none;
-
             color: var(--dark);
-
             font-size: 14px;
             font-weight: 600;
-
             white-space: nowrap;
-
-            transition:
-                background .2s ease,
-                color .2s ease,
-                transform .2s ease;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
         }
-
+        
         .nav-links a:hover {
             background: var(--beige);
             color: var(--terracotta-dark);
         }
-
+        
         .nav-links a.active {
             background: var(--terracotta);
             color: white;
-
-            box-shadow:
-                0 5px 14px rgba(182, 83, 53, .22);
+            box-shadow: 0 5px 14px rgba(182, 83, 53, .22);
         }
-
+        
         .nav-icon {
             font-size: 15px;
         }
-
+        
         .auth-links {
             display: flex;
             align-items: center;
             gap: 7px;
-
             flex: 0 0 auto;
         }
-
+        
         .auth-links a {
             text-decoration: none;
             font-size: 13px;
             font-weight: 700;
-
             padding: 9px 12px;
             border-radius: 8px;
         }
-
+        
         .login-link {
             color: var(--olive-dark);
         }
-
+        
         .login-link:hover {
             background: var(--beige);
         }
-
+        
         .register-link {
             color: white;
             background: var(--terracotta);
         }
-
+        
         .register-link:hover {
             background: var(--terracotta-dark);
         }
-
-
         /* =========================================================
            PAGE INTRO
            ========================================================= */
-
+        
         .page-intro {
             position: relative;
             overflow: hidden;
-
             padding: 52px 25px 44px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #F8EDE1 0%,
-                    #F3E8D7 48%,
-                    #E8E6D5 100%
-                );
-
+            background: linear-gradient( 135deg, #F8EDE1 0%, #F3E8D7 48%, #E8E6D5 100%);
             border-bottom: 1px solid var(--border);
         }
-
+        
         .page-intro::before {
             content: "";
             position: absolute;
-
             width: 300px;
             height: 300px;
-
             border-radius: 50%;
-
             background: rgba(182, 83, 53, .07);
-
             right: -90px;
             top: -130px;
         }
-
+        
         .intro-inner {
             width: 92%;
             max-width: 1120px;
-
             margin: auto;
-
             position: relative;
             z-index: 2;
         }
-
+        
         .eyebrow {
             color: var(--terracotta);
-
             font-size: 12px;
             font-weight: 800;
-
             letter-spacing: 2px;
-
             margin-bottom: 10px;
         }
-
+        
         .page-intro h2 {
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-
+            font-family: Georgia, "Times New Roman", serif;
             color: var(--dark);
-
             font-size: clamp(34px, 5vw, 54px);
-
             line-height: 1.08;
-
             margin-bottom: 14px;
         }
-
+        
         .page-intro h2 span {
             color: var(--terracotta);
         }
-
+        
         .intro-text {
             max-width: 700px;
-
             color: var(--muted);
-
             font-size: 16px;
             line-height: 1.7;
         }
-
-
         /* =========================================================
            SMART PROCESS STRIP
            ========================================================= */
-
+        
         .smart-strip {
             width: 92%;
             max-width: 1120px;
-
             margin: -25px auto 35px;
-
             position: relative;
             z-index: 5;
-
             background: var(--cream);
-
             border: 1px solid var(--border);
-
             border-radius: 16px;
-
             box-shadow: var(--shadow);
-
             padding: 20px 22px;
         }
-
+        
         .smart-strip-title {
             display: flex;
             align-items: center;
             gap: 10px;
-
             margin-bottom: 17px;
         }
-
+        
         .smart-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-
             width: 34px;
             height: 34px;
-
             border-radius: 50%;
-
             background: var(--olive);
             color: white;
-
             font-size: 17px;
         }
-
+        
         .smart-strip-title h3 {
             color: var(--olive-dark);
-
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-
+            font-family: Georgia, "Times New Roman", serif;
             font-size: 20px;
         }
-
+        
         .smart-strip-title p {
             margin-left: auto;
-
             color: var(--muted);
-
             font-size: 12px;
         }
-
+        
         .smart-flow {
             display: grid;
-
-            grid-template-columns:
-                repeat(6, 1fr);
-
+            grid-template-columns: repeat(6, 1fr);
             gap: 8px;
         }
-
+        
         .smart-step {
             min-height: 72px;
-
             padding: 12px 10px;
-
             background: var(--beige-light);
-
             border: 1px solid #E6D9C7;
-
             border-radius: 11px;
-
             text-align: center;
-
             position: relative;
         }
-
+        
         .smart-step:not(:last-child)::after {
             content: "→";
-
             position: absolute;
-
             right: -13px;
             top: 25px;
-
             color: var(--terracotta);
-
             font-weight: bold;
-
             z-index: 2;
         }
-
+        
         .step-number {
             display: inline-flex;
-
             width: 23px;
             height: 23px;
-
             align-items: center;
             justify-content: center;
-
             border-radius: 50%;
-
             background: var(--terracotta);
             color: white;
-
             font-size: 11px;
             font-weight: 800;
-
             margin-bottom: 6px;
         }
-
+        
         .smart-step strong {
             display: block;
-
             color: var(--dark);
-
             font-size: 12px;
         }
-
+        
         .smart-step small {
             display: block;
-
             color: var(--muted);
-
             font-size: 10px;
-
             margin-top: 3px;
         }
-
-
         /* =========================================================
            MAIN LAYOUT
            ========================================================= */
-
+        
         .main-layout {
             width: 92%;
             max-width: 1120px;
-
             margin: 0 auto 60px;
-
             display: grid;
-
-            grid-template-columns:
-                minmax(0, 1.65fr)
-                minmax(280px, .75fr);
-
+            grid-template-columns: minmax(0, 1.65fr) minmax(280px, .75fr);
             gap: 28px;
-
             align-items: start;
         }
-
-
         /* =========================================================
            FORM CARD
            ========================================================= */
-
+        
         .form-card {
             background: var(--cream);
-
             border: 1px solid var(--border);
-
             border-radius: 18px;
-
             box-shadow: var(--shadow);
-
             padding: 32px;
         }
-
+        
         .section {
             padding-bottom: 28px;
-
             margin-bottom: 28px;
-
             border-bottom: 1px solid #E5D8C7;
         }
-
+        
         .section:last-of-type {
             border-bottom: none;
             margin-bottom: 0;
             padding-bottom: 0;
         }
-
+        
         .section-heading {
             display: flex;
             align-items: flex-start;
             gap: 13px;
-
             margin-bottom: 21px;
         }
-
+        
         .section-icon {
             width: 40px;
             height: 40px;
-
             flex: 0 0 40px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border-radius: 11px;
-
             background: var(--terracotta-light);
-
             color: var(--terracotta-dark);
-
             font-size: 18px;
         }
-
+        
         .section-heading h3 {
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-
+            font-family: Georgia, "Times New Roman", serif;
             color: var(--dark);
-
             font-size: 22px;
-
             margin-bottom: 4px;
         }
-
+        
         .section-heading p {
             color: var(--muted);
-
             font-size: 13px;
-
             line-height: 1.5;
         }
-
-
         /* =========================================================
            FORM FIELDS
            ========================================================= */
-
+        
         .form-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 19px;
         }
-
+        
         .form-group {
             margin-bottom: 19px;
         }
-
+        
         .form-grid .form-group {
             margin-bottom: 0;
         }
-
+        
         .full {
             grid-column: 1 / -1;
         }
-
+        
         label {
             display: block;
-
             color: var(--dark);
-
             font-size: 13px;
             font-weight: 700;
-
             margin-bottom: 8px;
         }
-
+        
         .required {
             color: var(--terracotta);
         }
-
+        
         input,
         textarea {
             width: 100%;
-
             border: 1px solid #D8CCBC;
-
             background: #FFFEFB;
-
             color: var(--dark);
-
             border-radius: 10px;
-
             padding: 13px 14px;
-
             font-size: 14px;
-
             outline: none;
-
-            transition:
-                border .2s ease,
-                box-shadow .2s ease,
-                background .2s ease;
+            transition: border .2s ease, box-shadow .2s ease, background .2s ease;
         }
-
+        
         input:focus,
         textarea:focus {
             border-color: var(--terracotta);
-
             background: white;
-
-            box-shadow:
-                0 0 0 3px rgba(182, 83, 53, .10);
+            box-shadow: 0 0 0 3px rgba(182, 83, 53, .10);
         }
-
+        
         input::placeholder,
         textarea::placeholder {
             color: #AAA397;
         }
-
+        
         textarea {
             min-height: 170px;
-
             resize: vertical;
-
             line-height: 1.6;
         }
-
+        
         .hint {
             margin-top: 7px;
-
             color: var(--muted);
-
             font-size: 11px;
-
             line-height: 1.45;
         }
-
+        
         .character-count {
             display: flex;
             justify-content: flex-end;
-
             color: var(--muted);
-
             font-size: 11px;
-
             margin-top: 5px;
         }
-
-
         /* =========================================================
            LOCATION FIELD
            ========================================================= */
-
+        
         .location-wrapper {
             position: relative;
         }
-
+        
         .location-prefix {
             position: absolute;
-
             left: 13px;
             top: 13px;
-
             color: var(--terracotta);
-
             font-size: 17px;
-
             pointer-events: none;
         }
-
+        
         .location-wrapper input {
             padding-left: 40px;
         }
-
-
         /* =========================================================
            CITIZEN INFO
            ========================================================= */
-
+        
         .logged-in-box {
             display: flex;
             align-items: center;
             gap: 13px;
-
             padding: 14px 16px;
-
             background: var(--olive-light);
-
             border: 1px solid #C7CFAD;
-
             border-radius: 11px;
-
             margin-bottom: 21px;
         }
-
+        
         .user-circle {
             width: 38px;
             height: 38px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border-radius: 50%;
-
             background: var(--olive);
             color: white;
-
             font-weight: bold;
         }
-
+        
         .logged-in-box strong {
             display: block;
-
             color: var(--olive-dark);
-
             font-size: 13px;
-
             margin-bottom: 2px;
         }
-
+        
         .logged-in-box span {
             color: #626951;
-
             font-size: 11px;
         }
-
-
         /* =========================================================
            SMART NOTE
            ========================================================= */
-
+        
         .smart-note {
             display: flex;
-
             gap: 12px;
-
             padding: 15px 16px;
-
             background: #F7F1E6;
-
             border-left: 4px solid var(--olive);
-
             border-radius: 9px;
-
             margin-top: 20px;
         }
-
+        
         .smart-note-icon {
             color: var(--olive-dark);
-
             font-size: 18px;
-
             flex: 0 0 auto;
         }
-
+        
         .smart-note strong {
             display: block;
-
             color: var(--olive-dark);
-
             font-size: 13px;
-
             margin-bottom: 4px;
         }
-
+        
         .smart-note p {
             color: var(--muted);
-
             font-size: 12px;
-
             line-height: 1.5;
         }
-
-
         /* =========================================================
            EVIDENCE AREA
            ========================================================= */
-
+        
         .evidence-card {
             padding: 18px;
-
             border: 1px dashed #CFC2AF;
-
             background: var(--beige-light);
-
             border-radius: 12px;
-
             display: flex;
-
             align-items: center;
-
             gap: 14px;
         }
-
+        
         .evidence-symbol {
             width: 43px;
             height: 43px;
-
             flex: 0 0 43px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border-radius: 11px;
-
             background: var(--terracotta-light);
-
             font-size: 20px;
         }
-
+        
         .evidence-card strong {
             display: block;
-
             color: var(--dark);
-
             font-size: 13px;
-
             margin-bottom: 4px;
         }
-
+        
         .evidence-card p {
             color: var(--muted);
-
             font-size: 11px;
-
             line-height: 1.5;
         }
-
+        
         .coming-soon {
             margin-left: auto;
-
             flex: 0 0 auto;
-
             padding: 6px 9px;
-
             background: var(--beige);
-
             color: var(--terracotta-dark);
-
             border-radius: 20px;
-
             font-size: 10px;
             font-weight: 800;
-
             text-transform: uppercase;
         }
-
-
         /* =========================================================
            SUBMIT ACTION
            ========================================================= */
-
+        
         .submit-area {
             padding-top: 25px;
         }
-
+        
         .submit-info {
             display: flex;
-
             align-items: center;
-
             gap: 9px;
-
             margin-bottom: 15px;
-
             color: var(--muted);
-
             font-size: 11px;
-
             line-height: 1.4;
         }
-
+        
         .submit-info span:first-child {
             color: var(--olive);
             font-size: 15px;
         }
-
+        
         .button-row {
             display: grid;
-
-            grid-template-columns:
-                1fr 1.7fr;
-
+            grid-template-columns: 1fr 1.7fr;
             gap: 12px;
         }
-
+        
         .back-btn,
         .submit-btn {
             min-height: 51px;
-
             border-radius: 10px;
-
             font-size: 14px;
             font-weight: 800;
-
             text-decoration: none;
-
             cursor: pointer;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
-            transition:
-                transform .2s ease,
-                box-shadow .2s ease,
-                background .2s ease;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
         }
-
+        
         .back-btn {
             border: 1px solid var(--border);
-
             color: var(--olive-dark);
-
             background: white;
         }
-
+        
         .back-btn:hover {
             background: var(--beige);
             transform: translateY(-1px);
         }
-
+        
         .submit-btn {
             border: none;
-
             color: white;
-
             background: var(--terracotta);
-
-            box-shadow:
-                0 7px 18px rgba(182, 83, 53, .22);
+            box-shadow: 0 7px 18px rgba(182, 83, 53, .22);
         }
-
+        
         .submit-btn:hover {
             background: var(--terracotta-dark);
-
             transform: translateY(-2px);
-
-            box-shadow:
-                0 10px 22px rgba(145, 63, 42, .25);
+            box-shadow: 0 10px 22px rgba(145, 63, 42, .25);
         }
-
+        
         .submit-btn:disabled {
             opacity: .7;
             cursor: not-allowed;
             transform: none;
         }
-
-
         /* =========================================================
            RIGHT SIDE - WHAT HAPPENS NEXT
            ========================================================= */
-
+        
         .side-column {
             display: flex;
             flex-direction: column;
             gap: 18px;
-
             position: sticky;
             top: 20px;
         }
-
+        
         .side-card {
             background: var(--cream);
-
             border: 1px solid var(--border);
-
             border-radius: 17px;
-
             padding: 23px;
-
-            box-shadow:
-                0 8px 25px rgba(63, 71, 43, .07);
+            box-shadow: 0 8px 25px rgba(63, 71, 43, .07);
         }
-
+        
         .side-card h3 {
-            font-family:
-                Georgia,
-                "Times New Roman",
-                serif;
-
+            font-family: Georgia, "Times New Roman", serif;
             color: var(--dark);
-
             font-size: 20px;
-
             margin-bottom: 8px;
         }
-
-        .side-card > p {
+        
+        .side-card>p {
             color: var(--muted);
-
             font-size: 12px;
-
             line-height: 1.55;
-
             margin-bottom: 18px;
         }
-
+        
         .feature-item {
             display: flex;
-
             gap: 12px;
-
             padding: 12px 0;
-
             border-bottom: 1px solid #E9DECE;
         }
-
+        
         .feature-item:last-child {
             border-bottom: none;
         }
-
+        
         .feature-icon {
             width: 33px;
             height: 33px;
-
             flex: 0 0 33px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border-radius: 9px;
-
             background: var(--olive-light);
-
             color: var(--olive-dark);
-
             font-size: 14px;
         }
-
+        
         .feature-item strong {
             display: block;
-
             color: var(--dark);
-
             font-size: 12px;
-
             margin-bottom: 3px;
         }
-
+        
         .feature-item span {
             color: var(--muted);
-
             font-size: 10.5px;
-
             line-height: 1.4;
         }
-
-
         /* =========================================================
            SLA CARD
            ========================================================= */
-
+        
         .sla-card {
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--olive-dark),
-                    var(--olive)
-                );
-
+            background: linear-gradient( 135deg, var(--olive-dark), var(--olive));
             border: none;
-
             color: white;
         }
-
+        
         .sla-card h3 {
             color: white;
         }
-
-        .sla-card > p {
+        
+        .sla-card>p {
             color: #E5E8DA;
         }
-
+        
         .sla-list {
             display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
+            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
         }
-
+        
         .sla-item {
             padding: 11px;
-
             border-radius: 9px;
-
-            background: rgba(255,255,255,.10);
-
-            border: 1px solid rgba(255,255,255,.10);
+            background: rgba(255, 255, 255, .10);
+            border: 1px solid rgba(255, 255, 255, .10);
         }
-
+        
         .sla-item strong {
             display: block;
-
             font-size: 13px;
-
             margin-bottom: 2px;
         }
-
+        
         .sla-item span {
             color: #E4E8D9;
-
             font-size: 10px;
         }
-
-
         /* =========================================================
            AFTER SUBMISSION NOTE
            ========================================================= */
-
+        
         .tracking-card {
             background: #FFF9EE;
-
             border: 1px solid #E6D7B8;
         }
-
+        
         .tracking-card h3 {
             color: var(--terracotta-dark);
         }
-
+        
         .tracking-card p {
             color: var(--muted);
-
             font-size: 12px;
-
             line-height: 1.55;
         }
-
+        
         .tracking-links {
             display: flex;
             gap: 8px;
-
             margin-top: 14px;
         }
-
+        
         .tracking-links a {
             flex: 1;
-
             text-align: center;
-
             padding: 9px 8px;
-
             border-radius: 8px;
-
             background: white;
-
             border: 1px solid var(--border);
-
             color: var(--olive-dark);
-
             text-decoration: none;
-
             font-size: 11px;
             font-weight: 700;
         }
-
+        
         .tracking-links a:hover {
             background: var(--beige);
         }
-
-
         /* =========================================================
            ERROR / LOGIN MESSAGE
            ========================================================= */
-
+        
         .message {
             display: none;
-
             width: 92%;
             max-width: 1120px;
-
             margin: 0 auto 25px;
-
             padding: 14px 17px;
-
             border-radius: 10px;
-
             font-size: 13px;
             font-weight: 600;
         }
-
+        
         .message.error {
             display: block;
-
             background: #FBE8E5;
-
             border: 1px solid #E7BDB5;
-
             color: #8B3328;
         }
-
-
         /* =========================================================
            FOOTER
            ========================================================= */
-
+        
         footer {
             background: var(--olive-dark);
-
             color: #EDEEDF;
-
             text-align: center;
-
             padding: 24px 20px;
-
             font-size: 11px;
         }
-
+        
         footer strong {
             color: white;
         }
-
-
         /* =========================================================
            RESPONSIVE
            ========================================================= */
-
+        
         @media (max-width: 1100px) {
-
             .nav-container {
                 padding: 10px 22px;
             }
-
             .brand {
                 min-width: 235px;
             }
-
             .brand-text h1 {
                 font-size: 22px;
             }
-
             .nav-links a {
                 padding: 10px 9px;
                 font-size: 12px;
             }
-
             .auth-links {
                 display: none;
             }
-
             .main-layout {
                 grid-template-columns: 1fr;
             }
-
             .side-column {
                 position: static;
-
                 display: grid;
-
-                grid-template-columns:
-                    repeat(2, 1fr);
+                grid-template-columns: repeat(2, 1fr);
             }
         }
-
-
+        
         @media (max-width: 850px) {
-
             .smart-flow {
-                grid-template-columns:
-                    repeat(3, 1fr);
+                grid-template-columns: repeat(3, 1fr);
             }
-
             .smart-step:nth-child(3)::after,
             .smart-step:nth-child(6)::after {
                 display: none;
             }
-
             .form-grid {
                 grid-template-columns: 1fr;
             }
-
             .full {
                 grid-column: auto;
             }
-
             .side-column {
                 grid-template-columns: 1fr;
             }
         }
-
-
+        
         @media (max-width: 700px) {
-
             .nav-container {
                 flex-direction: column;
-
                 padding: 14px 15px;
             }
-
             .brand {
                 min-width: auto;
             }
-
             .nav-links {
                 width: 100%;
-
                 overflow-x: auto;
-
                 justify-content: flex-start;
             }
-
             .nav-links a {
                 flex: 0 0 auto;
             }
-
             .page-intro {
                 padding: 40px 18px;
             }
-
             .smart-strip {
                 width: calc(100% - 28px);
-
                 padding: 17px;
             }
-
             .smart-flow {
-                grid-template-columns:
-                    repeat(2, 1fr);
+                grid-template-columns: repeat(2, 1fr);
             }
-
             .smart-step::after {
                 display: none !important;
             }
-
             .main-layout {
                 width: calc(100% - 28px);
             }
-
             .form-card {
                 padding: 22px 18px;
             }
-
             .button-row {
                 grid-template-columns: 1fr;
             }
-
             .evidence-card {
                 align-items: flex-start;
             }
-
             .coming-soon {
                 margin-left: 0;
             }
-
             .smart-strip-title {
                 align-items: flex-start;
             }
-
             .smart-strip-title p {
                 display: none;
             }
         }
-
     </style>
 
 </head>
@@ -1404,11 +1008,7 @@
 
             <a href="index.html" class="brand">
 
-                <img
-                    src="logo-symbol.png"
-                    alt="Smart Grievance Logo"
-                    class="logo-symbol"
-                >
+                <img src="logo-symbol.png" alt="Smart Grievance Logo" class="logo-symbol">
 
                 <div class="brand-text">
 
@@ -1428,28 +1028,23 @@
             <nav class="nav-links">
 
                 <a href="index.html">
-                    <span class="nav-icon">⌂</span>
-                    Home
+                    <span class="nav-icon">⌂</span> Home
                 </a>
 
                 <a href="submit.html" class="active">
-                    <span class="nav-icon">▤</span>
-                    Submit Grievance
+                    <span class="nav-icon">▤</span> Submit Grievance
                 </a>
 
                 <a href="view-grievances.html">
-                    <span class="nav-icon">☷</span>
-                    View Grievances
+                    <span class="nav-icon">☷</span> View Grievances
                 </a>
 
                 <a href="my-grievances.html">
-                    <span class="nav-icon">◉</span>
-                    My Grievances
+                    <span class="nav-icon">◉</span> My Grievances
                 </a>
 
                 <a href="admin.html">
-                    <span class="nav-icon">⚙</span>
-                    Admin
+                    <span class="nav-icon">⚙</span> Admin
                 </a>
 
             </nav>
@@ -1457,17 +1052,11 @@
 
             <div class="auth-links">
 
-                <a
-                    href="login.html"
-                    class="login-link"
-                >
+                <a href="login.html" class="login-link">
                     Login
                 </a>
 
-                <a
-                    href="register.html"
-                    class="register-link"
-                >
+                <a href="register.html" class="register-link">
                     Register
                 </a>
 
@@ -1498,11 +1087,7 @@
 
             <p class="intro-text">
 
-                Describe the civic problem clearly and provide its
-                location. Smart Grievance will analyze your complaint,
-                identify the appropriate category and department,
-                determine its priority, and calculate the response
-                deadline automatically.
+                Describe the civic problem clearly and provide its location. Smart Grievance will analyze your complaint, identify the appropriate category and department, determine its priority, and calculate the response deadline automatically.
 
             </p>
 
@@ -1628,10 +1213,7 @@
          LOGIN ERROR MESSAGE
          ========================================================= -->
 
-    <div
-        id="loginMessage"
-        class="message"
-    ></div>
+    <div id="loginMessage" class="message"></div>
 
 
 
@@ -1649,11 +1231,7 @@
         <section class="form-card">
 
 
-            <form
-                id="grievanceForm"
-                action="/submit"
-                method="post"
-            >
+            <form id="grievanceForm" action="/submit" method="post" enctype="multipart/form-data">
 
 
                 <!-- =============================================
@@ -1683,10 +1261,7 @@
                     </div>
 
 
-                    <div
-                        id="loggedInBox"
-                        class="logged-in-box"
-                    >
+                    <div id="loggedInBox" class="logged-in-box">
 
                         <div class="user-circle">
                             ✓
@@ -1710,11 +1285,7 @@
 
                     <!-- Hidden user ID required by backend -->
 
-                    <input
-                        type="hidden"
-                        id="userId"
-                        name="userId"
-                    >
+                    <input type="hidden" id="userId" name="userId">
 
 
                     <div class="form-grid">
@@ -1727,13 +1298,7 @@
                                 <span class="required">*</span>
                             </label>
 
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                placeholder="Enter your full name"
-                                required
-                            >
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
 
                         </div>
 
@@ -1745,13 +1310,7 @@
                                 <span class="required">*</span>
                             </label>
 
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                placeholder="Enter your email address"
-                                required
-                            >
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
 
                             <div class="hint">
                                 Used for grievance communication.
@@ -1784,8 +1343,7 @@
                             </h3>
 
                             <p>
-                                Give enough detail so the system can
-                                understand the issue accurately.
+                                Give enough detail so the system can understand the issue accurately.
                             </p>
 
                         </div>
@@ -1800,13 +1358,7 @@
                             <span class="required">*</span>
                         </label>
 
-                        <textarea
-                            id="grievance"
-                            name="grievance"
-                            maxlength="2000"
-                            placeholder="Example: There has been no drinking water supply in our area for several days. Residents are facing difficulty getting water for daily needs."
-                            required
-                        ></textarea>
+                        <textarea id="grievance" name="grievance" maxlength="2000" placeholder="Example: There has been no drinking water supply in our area for several days. Residents are facing difficulty getting water for daily needs." required></textarea>
 
 
                         <div class="character-count">
@@ -1820,9 +1372,7 @@
 
                         <div class="hint">
 
-                            Include what happened, how long it has
-                            been happening, how people are affected,
-                            and any important details you know.
+                            Include what happened, how long it has been happening, how people are affected, and any important details you know.
 
                         </div>
 
@@ -1843,21 +1393,14 @@
                                 📍
                             </span>
 
-                            <input
-                                type="text"
-                                id="location"
-                                name="location"
-                                placeholder="Example: Kumbalagudu, Bengaluru"
-                                required
-                            >
+                            <input type="text" id="location" name="location" placeholder="Example: Kumbalagudu, Bengaluru" required>
 
                         </div>
 
 
                         <div class="hint">
 
-                            Enter the area, street, locality or landmark
-                            where the civic issue is occurring.
+                            Enter the area, street, locality or landmark where the civic issue is occurring.
 
                         </div>
 
@@ -1884,10 +1427,7 @@
 
                             <p>
 
-                                Smart Grievance automatically analyzes
-                                the description and predicts the
-                                appropriate priority. This helps avoid
-                                incorrect manual prioritization.
+                                Smart Grievance automatically analyzes the description and predicts the appropriate priority. This helps avoid incorrect manual prioritization.
 
                             </p>
 
@@ -1918,8 +1458,7 @@
                             </h3>
 
                             <p>
-                                Additional evidence can help explain
-                                the civic problem.
+                                Additional evidence can help explain the civic problem.
                             </p>
 
                         </div>
@@ -1933,26 +1472,24 @@
                             📷
                         </div>
 
-                        <div>
+                        <div style="width:100%;">
 
                             <strong>
-                                Evidence / Supporting Documents
+                                Evidence / Supporting Documents (Optional)
                             </strong>
 
-                            <p>
-
-                                The grievance model contains support
-                                for evidence information. File upload
-                                is not currently connected to the
-                                submission endpoint, so no unsupported
-                                upload control is shown here.
-
+                            <p style="margin-bottom:10px;">
+                                Upload a photo, PDF document or short video related to your grievance. You can submit the grievance without attaching a file.
                             </p>
 
-                        </div>
+                            <input type="file" id="evidenceFile" name="evidenceFile" accept=".jpg,.jpeg,.png,.pdf,.mp4" style="display:block;width:100%;">
 
-                        <div class="coming-soon">
-                            Next step
+                            <div class="hint">
+                                JPG, JPEG, PNG or PDF: maximum 10 MB. MP4: maximum 50 MB.
+                            </div>
+
+                            <p id="evidenceFileError" style="display:none;color:#8B3328;margin-top:8px;" role="alert"></p>
+
                         </div>
 
                     </div>
@@ -1984,19 +1521,12 @@
 
                     <div class="button-row">
 
-                        <a
-                            href="index.html"
-                            class="back-btn"
-                        >
+                        <a href="index.html" class="back-btn">
                             ← Back to Home
                         </a>
 
 
-                        <button
-                            type="submit"
-                            class="submit-btn"
-                            id="submitButton"
-                        >
+                        <button type="submit" class="submit-btn" id="submitButton">
                             Submit Grievance&nbsp;&nbsp; →
                         </button>
 
@@ -2030,8 +1560,7 @@
 
                 <p>
 
-                    You provide the information. Smart Grievance
-                    takes care of the classification and routing.
+                    You provide the information. Smart Grievance takes care of the classification and routing.
 
                 </p>
 
@@ -2182,8 +1711,7 @@
                 </h3>
 
                 <p>
-                    The response window is automatically determined
-                    from the predicted priority.
+                    The response window is automatically determined from the predicted priority.
                 </p>
 
 
@@ -2258,10 +1786,7 @@
 
                 <p>
 
-                    Your grievance starts with <strong>Pending</strong>
-                    status. You can then use the citizen grievance
-                    page to follow its progress and receive
-                    notifications.
+                    Your grievance starts with <strong>Pending</strong> status. You can then use the citizen grievance page to follow its progress and receive notifications.
 
                 </p>
 
@@ -2294,11 +1819,7 @@
 
         <strong>
             Smart Grievance
-        </strong>
-
-        &nbsp;•&nbsp;
-
-        A citizen-focused grievance management system
+        </strong> &nbsp;•&nbsp; A citizen-focused grievance management system
 
     </footer>
 
@@ -2309,207 +1830,251 @@
          ========================================================= -->
 
     <script>
-
-    /*
-     * =========================================================
-     * SMART GRIEVANCE - SUBMISSION
-     * =========================================================
-     *
-     * 1. Gets logged-in user ID
-     * 2. Sends grievance to Spring Boot
-     * 3. Reads the complete backend response
-     * 4. Saves all returned information
-     * 5. Opens submission-success.html
-     * =========================================================
-     */
-
-
-    const grievanceForm =
-        document.getElementById("grievanceForm");
+        /*
+         * =========================================================
+         * SMART GRIEVANCE - SUBMISSION
+         * =========================================================
+         *
+         * 1. Gets logged-in user ID
+         * 2. Sends grievance to Spring Boot
+         * 3. Reads the complete backend response
+         * 4. Saves all returned information
+         * 5. Opens submission-success.html
+         * =========================================================
+         */
 
 
-    const submitButton =
-        document.getElementById("submitButton");
+        const grievanceForm =
+            document.getElementById("grievanceForm");
 
 
-    if (grievanceForm) {
-
-        grievanceForm.addEventListener(
-            "submit",
-            async function (event) {
-
-                event.preventDefault();
+        const submitButton =
+            document.getElementById("submitButton");
 
 
-                /*
-                 * -------------------------------------------------
-                 * 1. GET LOGGED-IN USER
-                 * -------------------------------------------------
-                 */
+        if (grievanceForm) {
 
-                const loggedInUserId =
-                    sessionStorage.getItem("userId");
+            const evidenceInput =
+                document.getElementById("evidenceFile");
 
+            const evidenceFileError =
+                document.getElementById("evidenceFileError");
 
-                if (!loggedInUserId) {
+            if (evidenceInput) {
+                evidenceInput.addEventListener("change", function() {
+                    if (evidenceFileError) {
+                        evidenceFileError.style.display = "none";
+                        evidenceFileError.textContent = "";
+                    }
 
-                    alert(
-                        "Please login before submitting a grievance."
-                    );
+                    const file = evidenceInput.files[0];
+                    if (!file) return;
 
-                    window.location.href =
-                        "login.html";
+                    const extension = file.name.split(".").pop().toLowerCase();
+                    const allowedExtensions = ["jpg", "jpeg", "png", "pdf", "mp4"];
 
-                    return;
-                }
+                    if (!allowedExtensions.includes(extension)) {
+                        evidenceInput.value = "";
+                        if (evidenceFileError) {
+                            evidenceFileError.textContent =
+                                "Only JPG, JPEG, PNG, PDF and MP4 files are allowed.";
+                            evidenceFileError.style.display = "block";
+                        }
+                        return;
+                    }
 
+                    const maxSize = extension === "mp4" ?
+                        50 * 1024 * 1024 :
+                        10 * 1024 * 1024;
 
-                /*
-                 * -------------------------------------------------
-                 * 2. PUT USER ID INTO HIDDEN FIELD
-                 * -------------------------------------------------
-                 */
+                    if (file.size > maxSize) {
+                        evidenceInput.value = "";
+                        if (evidenceFileError) {
+                            evidenceFileError.textContent =
+                                extension === "mp4" ?
+                                "MP4 videos must not exceed 50 MB." :
+                                "JPG, JPEG, PNG and PDF files must not exceed 10 MB.";
+                            evidenceFileError.style.display = "block";
+                        }
+                    }
+                });
+            }
 
-                const userIdInput =
-                    document.getElementById("userId");
+            grievanceForm.addEventListener(
+                "submit",
+                async function(event) {
 
-
-                if (!userIdInput) {
-
-                    alert(
-                        "User information field is missing."
-                    );
-
-                    return;
-                }
-
-
-                userIdInput.value =
-                    loggedInUserId;
-
-
-                /*
-                 * -------------------------------------------------
-                 * 3. GET BUTTON TEXT
-                 * -------------------------------------------------
-                 */
-
-                const originalButtonText =
-                    submitButton
-                        ? submitButton.innerHTML
-                        : "";
-
-
-                /*
-                 * Disable button while submitting
-                 */
-
-                if (submitButton) {
-
-                    submitButton.disabled =
-                        true;
-
-                    submitButton.innerHTML =
-                        "Submitting... ⏳";
-                }
-
-
-                try {
-
-                    /*
-                     * -------------------------------------------------
-                     * 4. CREATE FORM DATA
-                     * -------------------------------------------------
-                     *
-                     * IMPORTANT:
-                     * userId is set BEFORE FormData is created.
-                     */
-
-                    const formData =
-                        new FormData(
-                            grievanceForm
-                        );
+                    event.preventDefault();
 
 
                     /*
                      * -------------------------------------------------
-                     * 5. SEND TO SPRING BOOT
+                     * 1. GET LOGGED-IN USER
                      * -------------------------------------------------
                      */
 
-                    const response =
-                        await fetch(
-                            grievanceForm.action ||
-                            "/submit",
-                            {
-                                method: "POST",
-                                body: formData,
-                                credentials: "same-origin"
-                            }
+                    const loggedInUserId =
+                        sessionStorage.getItem("userId");
+
+
+                    if (!loggedInUserId) {
+
+                        alert(
+                            "Please login before submitting a grievance."
                         );
 
+                        window.location.href =
+                            "login.html";
 
-                    /*
-                     * -------------------------------------------------
-                     * 6. CHECK SERVER RESPONSE
-                     * -------------------------------------------------
-                     */
-
-                    if (!response.ok) {
-
-                        throw new Error(
-                            "Server returned HTTP " +
-                            response.status
-                        );
+                        return;
                     }
 
 
                     /*
                      * -------------------------------------------------
-                     * 7. READ BACKEND RESPONSE
+                     * 2. PUT USER ID INTO HIDDEN FIELD
                      * -------------------------------------------------
                      */
 
-                    const html =
-                        await response.text();
+                    const userIdInput =
+                        document.getElementById("userId");
 
 
-                    console.log(
-                        "========== BACKEND RESPONSE =========="
-                    );
+                    if (!userIdInput) {
 
-                    console.log(html);
+                        alert(
+                            "User information field is missing."
+                        );
 
-                    console.log(
-                        "======================================"
-                    );
+                        return;
+                    }
+
+
+                    userIdInput.value =
+                        loggedInUserId;
 
 
                     /*
                      * -------------------------------------------------
-                     * 8. CONVERT HTML RESPONSE TO TEXT
+                     * 3. GET BUTTON TEXT
                      * -------------------------------------------------
                      */
 
-                    const parser =
-                        new DOMParser();
+                    const originalButtonText =
+                        submitButton ?
+                        submitButton.innerHTML :
+                        "";
 
 
-                    const responseDocument =
-                        parser.parseFromString(
-                            html,
-                            "text/html"
+                    /*
+                     * Disable button while submitting
+                     */
+
+                    if (submitButton) {
+
+                        submitButton.disabled =
+                            true;
+
+                        submitButton.innerHTML =
+                            "Submitting... ⏳";
+                    }
+
+
+                    try {
+
+                        /*
+                         * -------------------------------------------------
+                         * 4. CREATE FORM DATA
+                         * -------------------------------------------------
+                         *
+                         * IMPORTANT:
+                         * userId is set BEFORE FormData is created.
+                         */
+
+                        const formData =
+                            new FormData(
+                                grievanceForm
+                            );
+
+
+                        /*
+                         * -------------------------------------------------
+                         * 5. SEND TO SPRING BOOT
+                         * -------------------------------------------------
+                         */
+
+                        const response =
+                            await fetch(
+                                grievanceForm.action ||
+                                "/submit", {
+                                    method: "POST",
+                                    body: formData,
+                                    credentials: "same-origin"
+                                }
+                            );
+
+
+                        /*
+                         * -------------------------------------------------
+                         * 6. CHECK SERVER RESPONSE
+                         * -------------------------------------------------
+                         */
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                "Server returned HTTP " +
+                                response.status
+                            );
+                        }
+
+
+                        /*
+                         * -------------------------------------------------
+                         * 7. READ BACKEND RESPONSE
+                         * -------------------------------------------------
+                         */
+
+                        const html =
+                            await response.text();
+
+
+                        console.log(
+                            "========== BACKEND RESPONSE =========="
+                        );
+
+                        console.log(html);
+
+                        console.log(
+                            "======================================"
                         );
 
 
-                    /*
-                     * Replace <br> tags with new lines first.
-                     * This is important because the backend response
-                     * is HTML.
-                     */
+                        /*
+                         * -------------------------------------------------
+                         * 8. CONVERT HTML RESPONSE TO TEXT
+                         * -------------------------------------------------
+                         */
 
-                    const normalizedHtml =
-                        html
+                        const parser =
+                            new DOMParser();
+
+
+                        const responseDocument =
+                            parser.parseFromString(
+                                html,
+                                "text/html"
+                            );
+
+
+                        /*
+                         * Replace <br> tags with new lines first.
+                         * This is important because the backend response
+                         * is HTML.
+                         */
+
+                        const normalizedHtml =
+                            html
                             .replace(
                                 /<br\s*\/?>/gi,
                                 "\n"
@@ -2528,15 +2093,15 @@
                             );
 
 
-                    const normalizedDocument =
-                        parser.parseFromString(
-                            normalizedHtml,
-                            "text/html"
-                        );
+                        const normalizedDocument =
+                            parser.parseFromString(
+                                normalizedHtml,
+                                "text/html"
+                            );
 
 
-                    const cleanText =
-                        normalizedDocument
+                        const cleanText =
+                            normalizedDocument
                             .body
                             .innerText
                             .replace(/\r/g, "")
@@ -2547,293 +2112,272 @@
                             .trim();
 
 
-                    console.log(
-                        "========== CLEAN RESPONSE =========="
-                    );
+                        console.log(
+                            "========== CLEAN RESPONSE =========="
+                        );
 
-                    console.log(cleanText);
+                        console.log(cleanText);
 
-                    console.log(
-                        "===================================="
-                    );
-
-
-                    /*
-                     * -------------------------------------------------
-                     * 9. GET FORM VALUES
-                     * -------------------------------------------------
-                     *
-                     * These are used as fallbacks for citizen
-                     * information.
-                     */
-
-                    const formName =
-                        formData.get("name") ||
-                        "";
-
-                    const formEmail =
-                        formData.get("email") ||
-                        "";
-
-                    const formGrievance =
-                        formData.get("grievance") ||
-                        "";
-
-                    const formLocation =
-                        formData.get("location") ||
-                        "";
+                        console.log(
+                            "===================================="
+                        );
 
 
-                    /*
-                     * -------------------------------------------------
-                     * 10. EXTRACT BACKEND VALUES
-                     * -------------------------------------------------
-                     *
-                     * Handles:
-                     *
-                     * User ID: 1
-                     * Name: Kavya B
-                     * AI Category: ROAD
-                     * AI Priority: MEDIUM
-                     * Department: Roads & Infrastructure
-                     * etc.
-                     */
+                        /*
+                         * -------------------------------------------------
+                         * 9. GET FORM VALUES
+                         * -------------------------------------------------
+                         *
+                         * These are used as fallbacks for citizen
+                         * information.
+                         */
 
-                    function getValue(label) {
+                        const formName =
+                            formData.get("name") ||
+                            "";
 
-                        const escapedLabel =
-                            label.replace(
-                                /[.*+?^${}()|[\]\\]/g,
-                                "\\$&"
-                            );
+                        const formEmail =
+                            formData.get("email") ||
+                            "";
 
+                        const formGrievance =
+                            formData.get("grievance") ||
+                            "";
 
-                        const regex =
-                            new RegExp(
-                                "(?:^|\\n)\\s*" +
-                                escapedLabel +
-                                "\\s*:\\s*([^\\n]*)",
-                                "i"
-                            );
+                        const formLocation =
+                            formData.get("location") ||
+                            "";
 
 
-                        const match =
-                            cleanText.match(regex);
+                        /*
+                         * -------------------------------------------------
+                         * 10. EXTRACT BACKEND VALUES
+                         * -------------------------------------------------
+                         *
+                         * Handles:
+                         *
+                         * User ID: 1
+                         * Name: Kavya B
+                         * AI Category: ROAD
+                         * AI Priority: MEDIUM
+                         * Department: Roads & Infrastructure
+                         * etc.
+                         */
+
+                        function getValue(label) {
+
+                            const escapedLabel =
+                                label.replace(
+                                    /[.*+?^${}()|[\]\\]/g,
+                                    "\\$&"
+                                );
 
 
-                        if (!match) {
+                            const regex =
+                                new RegExp(
+                                    "(?:^|\\n)\\s*" +
+                                    escapedLabel +
+                                    "\\s*:\\s*([^\\n]*)",
+                                    "i"
+                                );
 
-                            console.warn(
-                                "Value not found:",
-                                label
-                            );
 
-                            return "";
+                            const match =
+                                cleanText.match(regex);
+
+
+                            if (!match) {
+
+                                console.warn(
+                                    "Value not found:",
+                                    label
+                                );
+
+                                return "";
+                            }
+
+
+                            return match[1].trim();
                         }
 
 
-                        return match[1].trim();
-                    }
+                        /*
+                         * -------------------------------------------------
+                         * 11. CREATE COMPLETE SUBMISSION OBJECT
+                         * -------------------------------------------------
+                         */
+
+                        const submission = {
+
+                            userId: getValue("User ID") ||
+                                loggedInUserId,
 
 
-                    /*
-                     * -------------------------------------------------
-                     * 11. CREATE COMPLETE SUBMISSION OBJECT
-                     * -------------------------------------------------
-                     */
-
-                    const submission = {
-
-                        userId:
-                            getValue("User ID") ||
-                            loggedInUserId,
+                            name: getValue("Name") ||
+                                formName ||
+                                sessionStorage.getItem(
+                                    "userName"
+                                ) ||
+                                "",
 
 
-                        name:
-                            getValue("Name") ||
-                            formName ||
-                            sessionStorage.getItem(
-                                "userName"
-                            ) ||
-                            "",
+                            email: getValue("Email") ||
+                                formEmail ||
+                                "",
 
 
-                        email:
-                            getValue("Email") ||
-                            formEmail ||
-                            "",
+                            grievance: getValue("Grievance") ||
+                                formGrievance ||
+                                "",
 
 
-                        grievance:
-                            getValue("Grievance") ||
-                            formGrievance ||
-                            "",
+                            location: getValue("Location") ||
+                                formLocation ||
+                                "",
 
 
-                        location:
-                            getValue("Location") ||
-                            formLocation ||
-                            "",
+                            category: getValue("AI Category") ||
+                                "",
 
 
-                        category:
-                            getValue("AI Category") ||
-                            "",
+                            categoryReason: getValue(
+                                    "Category Reason"
+                                ) ||
+                                "",
 
 
-                        categoryReason:
-                            getValue(
-                                "Category Reason"
-                            ) ||
-                            "",
+                            priority: getValue(
+                                    "AI Priority"
+                                ) ||
+                                "",
 
 
-                        priority:
-                            getValue(
-                                "AI Priority"
-                            ) ||
-                            "",
+                            priorityReason: getValue(
+                                    "Priority Reason"
+                                ) ||
+                                "",
 
 
-                        priorityReason:
-                            getValue(
-                                "Priority Reason"
-                            ) ||
-                            "",
+                            department: getValue(
+                                    "Department"
+                                ) ||
+                                "",
 
 
-                        department:
-                            getValue(
-                                "Department"
-                            ) ||
-                            "",
+                            sla: getValue("SLA") ||
+                                "",
 
 
-                        sla:
-                            getValue("SLA") ||
-                            "",
+                            deadline: getValue(
+                                    "SLA Deadline"
+                                ) ||
+                                "",
 
 
-                        deadline:
-                            getValue(
-                                "SLA Deadline"
-                            ) ||
-                            "",
+                            escalation: getValue(
+                                    "Escalation"
+                                ) ||
+                                "",
 
 
-                        escalation:
-                            getValue(
-                                "Escalation"
-                            ) ||
-                            "",
+                            status: getValue("Status") ||
+                                "",
 
 
-                        status:
-                            getValue("Status") ||
-                            "",
+                            communityIssue: getValue(
+                                    "Community Issue"
+                                ) ||
+                                "",
 
 
-                        communityIssue:
-                            getValue(
-                                "Community Issue"
-                            ) ||
-                            "",
+                            relatedGrievances: getValue(
+                                    "Related Grievances"
+                                ) ||
+                                "",
 
 
-                        relatedGrievances:
-                            getValue(
-                                "Related Grievances"
-                            ) ||
-                            "",
+                            communityAnalysis: getValue(
+                                    "Community Analysis"
+                                ) ||
+                                ""
+                        };
 
 
-                        communityAnalysis:
-                            getValue(
-                                "Community Analysis"
-                            ) ||
-                            ""
-                    };
+                        /*
+                         * -------------------------------------------------
+                         * 12. DEBUG OUTPUT
+                         * -------------------------------------------------
+                         */
 
+                        console.log(
+                            "========== FINAL SUBMISSION =========="
+                        );
 
-                    /*
-                     * -------------------------------------------------
-                     * 12. DEBUG OUTPUT
-                     * -------------------------------------------------
-                     */
-
-                    console.log(
-                        "========== FINAL SUBMISSION =========="
-                    );
-
-                    console.log(
-                        submission
-                    );
-
-                    console.log(
-                        "======================================"
-                    );
-
-
-                    /*
-                     * -------------------------------------------------
-                     * 13. SAVE COMPLETE DATA
-                     * -------------------------------------------------
-                     */
-
-                    sessionStorage.setItem(
-                        "lastSubmission",
-                        JSON.stringify(
+                        console.log(
                             submission
-                        )
-                    );
+                        );
+
+                        console.log(
+                            "======================================"
+                        );
 
 
-                    /*
-                     * -------------------------------------------------
-                     * 14. GO TO SUCCESS PAGE
-                     * -------------------------------------------------
-                     */
+                        /*
+                         * -------------------------------------------------
+                         * 13. SAVE COMPLETE DATA
+                         * -------------------------------------------------
+                         */
 
-                    window.location.replace(
-                        "/submission-success.html"
-                    );
-
-                }
-
-
-                catch (error) {
-
-                    console.error(
-                        "Grievance submission failed:",
-                        error
-                    );
+                        sessionStorage.setItem(
+                            "lastSubmission",
+                            JSON.stringify(
+                                submission
+                            )
+                        );
 
 
-                    alert(
-                        "The grievance could not be submitted. " +
-                        "Please try again."
-                    );
+                        /*
+                         * -------------------------------------------------
+                         * 14. GO TO SUCCESS PAGE
+                         * -------------------------------------------------
+                         */
+
+                        window.location.replace(
+                            "/submission-success.html"
+                        );
+
+                    } catch (error) {
+
+                        console.error(
+                            "Grievance submission failed:",
+                            error
+                        );
 
 
-                    /*
-                     * Re-enable submit button.
-                     */
+                        alert(
+                            "The grievance could not be submitted. " +
+                            "Please try again."
+                        );
 
-                    if (submitButton) {
 
-                        submitButton.disabled =
-                            false;
+                        /*
+                         * Re-enable submit button.
+                         */
 
-                        submitButton.innerHTML =
-                            originalButtonText;
+                        if (submitButton) {
+
+                            submitButton.disabled =
+                                false;
+
+                            submitButton.innerHTML =
+                                originalButtonText;
+                        }
                     }
+
                 }
-
-            }
-        );
-    }
-
-</script>
+            );
+        }
+    </script>
 
 </body>
 
