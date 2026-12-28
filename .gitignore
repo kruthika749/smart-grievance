@@ -2,3 +2,4 @@ target/
 .mvn/
 .vscode/
 *.class
+uploads/
