@@ -1,6 +1,7 @@
 
 package com.smartgrievance.smart_grievance.ml;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -8,6 +9,9 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import org.springframework.core.io.ClassPathResource;
+import java.io.InputStream;
+import java.nio.file.StandardCopyOption;
 
 import org.springframework.stereotype.Service;
 import org.tribuo.Example;
@@ -37,13 +41,19 @@ public class CategoryService {
 
     public CategoryService() throws Exception {
 
-        Path modelPath = Paths.get(
-                "src/main/resources/ml/category-model-candidate.tribuo");
+       ClassPathResource resource =
+    new ClassPathResource("ml/category-model-candidate.tribuo");
 
-        Model<?> loadedModel =
-                Model.deserializeFromFile(modelPath);
+Path tempModel = Files.createTempFile("category-model-", ".tribuo");
 
-        model = loadedModel.castModel(Label.class);
+try (InputStream input = resource.getInputStream()) {
+    Files.copy(input, tempModel, StandardCopyOption.REPLACE_EXISTING);
+}
+
+Model<?> loadedModel = Model.deserializeFromFile(tempModel);
+model = loadedModel.castModel(Label.class);
+
+tempModel.toFile().deleteOnExit();
 
         TokenPipeline textPipeline = new TokenPipeline(
                 new BreakIteratorTokenizer(Locale.US),
