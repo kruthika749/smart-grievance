@@ -1,13 +1,16 @@
 
 package com.smartgrievance.smart_grievance.ml;
 
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Map;
 
+import org.springframework.core.io.ClassPathResource;
 import org.tribuo.Example;
 import org.tribuo.Model;
 import org.tribuo.MutableDataset;
@@ -30,24 +33,27 @@ public class PriorityPredictorML {
         System.out.println(" SMART GRIEVANCE PRIORITY PREDICTION");
         System.out.println("========================================");
 
-        // Load the newly trained candidate model
-        Path modelPath = Paths.get(
-                "smart-grievance/src/main/resources/ml/priority-model-candidate.tribuo");
+        ClassPathResource resource =
+                new ClassPathResource("ml/priority-model-candidate.tribuo");
 
-        if (!Files.exists(modelPath)) {
-            throw new IllegalStateException(
-                    "Priority model not found: " + modelPath.toAbsolutePath());
+        Path tempModel =
+                Files.createTempFile("priority-model-", ".tribuo");
+
+        try (InputStream input = resource.getInputStream()) {
+            Files.copy(input, tempModel,
+                    StandardCopyOption.REPLACE_EXISTING);
         }
 
         Model<?> loadedModel =
-                Model.deserializeFromFile(modelPath);
+                Model.deserializeFromFile(tempModel);
 
         Model<Label> model =
                 loadedModel.castModel(Label.class);
 
+        tempModel.toFile().deleteOnExit();
+
         System.out.println("Priority model loaded successfully!");
 
-        // Use the same text processing as model training
         TokenPipeline textPipeline =
                 new TokenPipeline(
                         new BreakIteratorTokenizer(Locale.US),
@@ -73,13 +79,18 @@ public class PriorityPredictorML {
                         .setFieldProcessors(fieldProcessors)
                         .build(responseProcessor);
 
-        // Load new complaints from CSV
         Path testPath = Paths.get(
                 "smart-grievance/src/main/resources/ml/dataset_working/prediction_test.csv");
 
         if (!Files.exists(testPath)) {
+            testPath = Paths.get(
+                    "src/main/resources/ml/dataset_working/prediction_test.csv");
+        }
+
+        if (!Files.exists(testPath)) {
             throw new IllegalStateException(
-                    "Prediction CSV not found: " + testPath.toAbsolutePath());
+                    "Prediction CSV not found: "
+                            + testPath.toAbsolutePath());
         }
 
         CSVDataSource<Label> csvSource =
@@ -115,10 +126,10 @@ public class PriorityPredictorML {
             System.out.println("Model output scores:");
 
             for (Map.Entry<String, Label> entry :
-                prediction.getOutputScores().entrySet()) {
-                    
+                    prediction.getOutputScores().entrySet()) {
+
                 System.out.println(
-                    entry.getKey() + " : " + entry.getValue());
+                        entry.getKey() + " : " + entry.getValue());
             }
 
             count++;

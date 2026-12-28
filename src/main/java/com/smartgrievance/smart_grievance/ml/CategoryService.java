@@ -1,28 +1,30 @@
 
 package com.smartgrievance.smart_grievance.ml;
 
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-import org.springframework.core.io.ClassPathResource;
-import java.io.InputStream;
-import java.nio.file.StandardCopyOption;
 
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
+
 import org.tribuo.Example;
 import org.tribuo.Model;
 import org.tribuo.Prediction;
 import org.tribuo.classification.Label;
 import org.tribuo.classification.LabelFactory;
+
 import org.tribuo.data.columnar.FieldProcessor;
 import org.tribuo.data.columnar.RowProcessor;
 import org.tribuo.data.columnar.processors.field.TextFieldProcessor;
 import org.tribuo.data.columnar.processors.response.FieldResponseProcessor;
+
 import org.tribuo.data.text.impl.TokenPipeline;
 import org.tribuo.util.tokens.impl.BreakIteratorTokenizer;
 
@@ -32,29 +34,32 @@ public class CategoryService {
     private final Model<Label> model;
     private final RowProcessor<Label> rowProcessor;
 
-    /*
-     * Keyword rules are checked in order.
-     * The first matching category wins.
-     */
     private final Map<String, String[]> categoryRules =
             new LinkedHashMap<>();
 
     public CategoryService() throws Exception {
 
-       ClassPathResource resource =
-    new ClassPathResource("ml/category-model-candidate.tribuo");
+        // Load trained category model from classpath
+        ClassPathResource resource =
+                new ClassPathResource("ml/category-model-candidate.tribuo");
 
-Path tempModel = Files.createTempFile("category-model-", ".tribuo");
+        Path tempModel =
+                Files.createTempFile("category-model-", ".tribuo");
 
-try (InputStream input = resource.getInputStream()) {
-    Files.copy(input, tempModel, StandardCopyOption.REPLACE_EXISTING);
-}
+        try (InputStream input = resource.getInputStream()) {
+            Files.copy(input, tempModel,
+                    StandardCopyOption.REPLACE_EXISTING);
+        }
 
-Model<?> loadedModel = Model.deserializeFromFile(tempModel);
-model = loadedModel.castModel(Label.class);
+        Model<?> loadedModel =
+                Model.deserializeFromFile(tempModel);
 
-tempModel.toFile().deleteOnExit();
+        // Initialize the class-level final model field
+        this.model = loadedModel.castModel(Label.class);
 
+        tempModel.toFile().deleteOnExit();
+
+        // Text preprocessing pipeline
         TokenPipeline textPipeline = new TokenPipeline(
                 new BreakIteratorTokenizer(Locale.US),
                 2,
@@ -83,7 +88,6 @@ tempModel.toFile().deleteOnExit();
 
     private void initializeCategoryRules() {
 
-        // Immediate physical hazards and public safety
         categoryRules.put("PUBLIC_SAFETY", new String[]{
                 "open manhole", "missing manhole cover",
                 "exposed live wire", "live electrical wire",
@@ -95,7 +99,6 @@ tempModel.toFile().deleteOnExit();
                 "dangerous road condition"
         });
 
-        // Accessibility
         categoryRules.put("DISABILITY_ACCESS", new String[]{
                 "wheelchair", "disabled access",
                 "accessible entrance", "barrier free",
@@ -105,7 +108,6 @@ tempModel.toFile().deleteOnExit();
                 "no wheelchair access", "inaccessible footpath"
         });
 
-        // Electricity
         categoryRules.put("ELECTRICITY", new String[]{
                 "electrical wire", "electric wire",
                 "power cable", "electric cable",
@@ -116,7 +118,6 @@ tempModel.toFile().deleteOnExit();
                 "electric pole damage"
         });
 
-        // Water supply and leakage
         categoryRules.put("WATER", new String[]{
                 "drinking water", "water supply",
                 "water shortage", "water leakage",
@@ -128,7 +129,6 @@ tempModel.toFile().deleteOnExit();
                 "water not coming"
         });
 
-        // Drainage and sanitation
         categoryRules.put("DRAINAGE", new String[]{
                 "blocked drain", "blocked drainage",
                 "drain overflow", "drainage problem",
@@ -141,7 +141,6 @@ tempModel.toFile().deleteOnExit();
                 "storm drain", "drain water"
         });
 
-        // Garbage and waste management
         categoryRules.put("WASTE", new String[]{
                 "garbage", "garbage collection",
                 "uncollected garbage", "garbage bin",
@@ -158,7 +157,6 @@ tempModel.toFile().deleteOnExit();
                 "waste dumped in vacant plot"
         });
 
-        // Street lighting
         categoryRules.put("STREETLIGHT", new String[]{
                 "streetlight", "street light",
                 "street lamp", "lamp post",
@@ -169,7 +167,6 @@ tempModel.toFile().deleteOnExit();
                 "streetlights not working"
         });
 
-        // Traffic, parking and road-user problems
         categoryRules.put("TRAFFIC", new String[]{
                 "traffic signal", "traffic congestion",
                 "traffic jam", "signal timing",
@@ -185,7 +182,6 @@ tempModel.toFile().deleteOnExit();
                 "reckless driving", "blocking my gate"
         });
 
-        // Road condition and pedestrian infrastructure
         categoryRules.put("ROAD", new String[]{
                 "pothole", "damaged road", "broken road",
                 "road damage", "road surface", "road crack",
@@ -197,7 +193,6 @@ tempModel.toFile().deleteOnExit();
                 "damaged road divider", "road erosion"
         });
 
-        // Public transport
         categoryRules.put("PUBLIC_TRANSPORT", new String[]{
                 "bus service", "bus stop", "bus route",
                 "bus frequency", "public bus", "bus shelter",
@@ -205,7 +200,6 @@ tempModel.toFile().deleteOnExit();
                 "inadequate bus service"
         });
 
-        // Public toilets
         categoryRules.put("PUBLIC_TOILETS", new String[]{
                 "public toilet", "public restroom",
                 "community toilet", "toilet cleanliness",
@@ -213,7 +207,6 @@ tempModel.toFile().deleteOnExit();
                 "dirty public toilet", "broken public toilet"
         });
 
-        // Parks and public amenities
         categoryRules.put("PARKS", new String[]{
                 "public park", "local park",
                 "park maintenance", "park bench",
@@ -223,7 +216,6 @@ tempModel.toFile().deleteOnExit();
                 "unsafe public park"
         });
 
-        // Animals
         categoryRules.put("ANIMAL_CONTROL", new String[]{
                 "stray dog", "stray dogs", "stray animal",
                 "stray animals", "stray cattle",
@@ -232,7 +224,6 @@ tempModel.toFile().deleteOnExit();
                 "injured stray animal", "animal blocking road"
         });
 
-        // Healthcare facilities and public health services
         categoryRules.put("HEALTHCARE", new String[]{
                 "government hospital",
                 "government health centre",
@@ -242,7 +233,6 @@ tempModel.toFile().deleteOnExit();
                 "doctor availability", "medicine shortage"
         });
 
-        // Education
         categoryRules.put("EDUCATION", new String[]{
                 "government school", "school classroom",
                 "classroom", "teacher", "students",
@@ -250,7 +240,6 @@ tempModel.toFile().deleteOnExit();
                 "learning facility", "education service"
         });
 
-        // Housing and residential property
         categoryRules.put("HOUSING", new String[]{
                 "residential building", "housing problem",
                 "housing unit", "apartment issue",
@@ -258,7 +247,6 @@ tempModel.toFile().deleteOnExit();
                 "unsafe residence", "residential property"
         });
 
-        // Environment and pollution
         categoryRules.put("ENVIRONMENT", new String[]{
                 "air pollution", "water pollution",
                 "noise pollution", "pollution complaint",
@@ -268,7 +256,6 @@ tempModel.toFile().deleteOnExit();
                 "construction dust", "burning garbage"
         });
 
-        // Government and municipal services
         categoryRules.put("GOVERNMENT_SERVICES", new String[]{
                 "government service", "municipal service",
                 "birth certificate", "property tax",
@@ -278,9 +265,6 @@ tempModel.toFile().deleteOnExit();
         });
     }
 
-    /*
-     * Normalize text before keyword matching.
-     */
     private String normalize(String text) {
         return text.toLowerCase(Locale.ROOT)
                 .replaceAll("[^a-z0-9\\s-]", " ")
@@ -288,10 +272,6 @@ tempModel.toFile().deleteOnExit();
                 .trim();
     }
 
-    /*
-     * Find a category using the predefined keyword rules.
-     * Returns null if no rule matches.
-     */
     private String findRuleCategory(String text) {
 
         for (Map.Entry<String, String[]> entry
@@ -307,21 +287,18 @@ tempModel.toFile().deleteOnExit();
 
     public String predictCategory(String grievanceText) {
 
-        if (grievanceText == null
-                || grievanceText.isBlank()) {
+        if (grievanceText == null || grievanceText.isBlank()) {
             return "OTHER";
         }
 
         String text = normalize(grievanceText);
 
-        // First try predefined rules.
         String ruleCategory = findRuleCategory(text);
 
         if (ruleCategory != null) {
             return ruleCategory;
         }
 
-        // Fall back to the existing trained Tribuo model.
         try {
             Map<String, String> row = new java.util.HashMap<>();
             row.put("grievance_text", grievanceText);
@@ -336,9 +313,8 @@ tempModel.toFile().deleteOnExit();
             Prediction<Label> prediction =
                     model.predict(example.get());
 
-            String predicted = prediction
-                    .getOutput()
-                    .getLabel();
+            String predicted =
+                    prediction.getOutput().getLabel();
 
             if (predicted == null
                     || predicted.isBlank()
@@ -353,14 +329,9 @@ tempModel.toFile().deleteOnExit();
         }
     }
 
-    /*
-     * Explanation based on the same keyword rules
-     * used by predictCategory().
-     */
     public String explainCategory(String grievanceText) {
 
-        if (grievanceText == null
-                || grievanceText.isBlank()) {
+        if (grievanceText == null || grievanceText.isBlank()) {
             return "No grievance text was provided.";
         }
 
@@ -381,84 +352,47 @@ tempModel.toFile().deleteOnExit();
 
         switch (category) {
             case "PUBLIC_SAFETY":
-                return "A public hazard or safety-related term "
-                        + "was detected.";
-
+                return "A public hazard or safety-related term was detected.";
             case "DISABILITY_ACCESS":
                 return "Accessibility-related terms were detected.";
-
             case "ELECTRICITY":
-                return "Electricity supply, wiring, or electrical "
-                        + "fault-related terms were detected.";
-
+                return "Electricity supply, wiring, or electrical fault-related terms were detected.";
             case "WATER":
-                return "Water supply, leakage, shortage, or "
-                        + "water-quality terms were detected.";
-
+                return "Water supply, leakage, shortage, or water-quality terms were detected.";
             case "DRAINAGE":
-                return "Drainage, sewage, stagnant water, or "
-                        + "blocked-drain terms were detected.";
-
+                return "Drainage, sewage, stagnant water, or blocked-drain terms were detected.";
             case "WASTE":
-                return "Garbage collection, waste disposal, "
-                        + "or illegal-dumping terms were detected.";
-
+                return "Garbage collection, waste disposal, or illegal-dumping terms were detected.";
             case "STREETLIGHT":
-                return "Streetlight or public lighting "
-                        + "problem-related terms were detected.";
-
+                return "Streetlight or public lighting problem-related terms were detected.";
             case "TRAFFIC":
-                return "Traffic, parking, driving, or "
-                        + "road-user safety terms were detected.";
-
+                return "Traffic, parking, driving, or road-user safety terms were detected.";
             case "ROAD":
-                return "Road surface, pothole, pavement, "
-                        + "or footpath damage terms were detected.";
-
+                return "Road surface, pothole, pavement, or footpath damage terms were detected.";
             case "PUBLIC_TRANSPORT":
-                return "Public transport, bus service, "
-                        + "or bus-stop terms were detected.";
-
+                return "Public transport, bus service, or bus-stop terms were detected.";
             case "PUBLIC_TOILETS":
-                return "Public toilet, restroom, or "
-                        + "sanitation-facility terms were detected.";
-
+                return "Public toilet, restroom, or sanitation-facility terms were detected.";
             case "PARKS":
-                return "Public park, playground, or "
-                        + "recreational-facility terms were detected.";
-
+                return "Public park, playground, or recreational-facility terms were detected.";
             case "ANIMAL_CONTROL":
-                return "Stray animal, animal injury, "
-                        + "or animal-control terms were detected.";
-
+                return "Stray animal, animal injury, or animal-control terms were detected.";
             case "HEALTHCARE":
-                return "Healthcare facility or public "
-                        + "health-service terms were detected.";
-
+                return "Healthcare facility or public health-service terms were detected.";
             case "EDUCATION":
-                return "School, college, or education "
-                        + "facility-related terms were detected.";
-
+                return "School, college, or education facility-related terms were detected.";
             case "HOUSING":
-                return "Housing or residential-property "
-                        + "terms were detected.";
-
+                return "Housing or residential-property terms were detected.";
             case "ENVIRONMENT":
-                return "Pollution, noise, smoke, dust, "
-                        + "or environmental terms were detected.";
-
+                return "Pollution, noise, smoke, dust, or environmental terms were detected.";
             case "GOVERNMENT_SERVICES":
-                return "Government or municipal service "
-                        + "terms were detected.";
-
+                return "Government or municipal service terms were detected.";
             default:
                 return "A predefined category rule matched.";
         }
     }
 
-    private boolean containsAny(
-            String text,
-            String... keywords) {
+    private boolean containsAny(String text, String... keywords) {
 
         for (String keyword : keywords) {
             if (text.contains(keyword)) {
